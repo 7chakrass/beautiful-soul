@@ -1,0 +1,3228 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>נשמה יפה | Beautiful Soul</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Heebo:wght@300;400;500&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --bg: #f7f2ea;
+      --bg2: #eee8da;
+      --green: #3d5a3e;
+      --green-light: #6b8f6c;
+      --green-pale: #c8dbc9;
+      --brown: #7a5c3a;
+      --brown-light: #c4956a;
+      --text: #3a2e24;
+      --text-light: #7a6a58;
+      --white: #ffffff;
+      --cream: #fdfaf5;
+      --chakra1: #e05c5c;
+      --chakra2: #e8843a;
+      --chakra3: #f0c040;
+      --chakra4: #5aaa60;
+      --chakra5: #5098d0;
+      --chakra6: #4a60b0;
+      --chakra7: #9060c0;
+    }
+
+    body {
+      font-family: 'Heebo', 'Lato', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    body.en { direction: ltr; text-align: left; }
+
+    /* HEADER */
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      background: rgba(247,242,234,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(61,90,62,0.12);
+      padding: 0 40px;
+      height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: box-shadow 0.3s;
+    }
+    header.scrolled { box-shadow: 0 2px 20px rgba(61,90,62,0.1); }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--green);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .logo span { color: var(--brown-light); font-style: italic; }
+
+    nav { display: flex; align-items: center; gap: 24px; }
+    .nav-menu { display: flex; gap: 24px; list-style: none; }
+    .nav-menu a {
+      text-decoration: none; color: var(--text);
+      font-size: 0.88rem; font-weight: 400;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-menu a::after {
+      content: ''; position: absolute; bottom: -4px; right: 0;
+      width: 0; height: 1.5px; background: var(--green-light);
+      transition: width 0.3s;
+    }
+    body.en .nav-menu a::after { right: auto; left: 0; }
+    .nav-menu a:hover { color: var(--green); }
+    .nav-menu a:hover::after { width: 100%; }
+
+    .lang-btn {
+      background: var(--green); color: var(--white);
+      border: none; padding: 7px 18px; border-radius: 20px;
+      font-size: 0.8rem; cursor: pointer; font-family: inherit;
+      transition: background 0.2s; flex-shrink: 0;
+    }
+    .lang-btn:hover { background: var(--green-light); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .hamburger span { width: 24px; height: 2px; background: var(--green); border-radius: 2px; display: block; }
+
+    /* HERO */
+    #home {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #e8f0e8 0%, #f7f2ea 40%, #ede5d8 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding-top: 72px;
+    }
+    #home::before {
+      content: '';
+      position: absolute; top: -120px; left: -120px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(107,143,108,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #home::after {
+      content: '';
+      position: absolute; bottom: -80px; right: -80px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(196,149,106,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      text-align: center; z-index: 1;
+      max-width: 700px; padding: 40px 24px;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--brown-light); margin-bottom: 20px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      color: var(--green); line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero-title em { color: var(--brown-light); font-style: italic; }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--text-light);
+      line-height: 1.9; margin-bottom: 40px;
+      max-width: 520px; margin-left: auto; margin-right: auto;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--green); color: var(--white);
+      padding: 14px 36px; border-radius: 30px;
+      text-decoration: none; font-size: 0.95rem; font-weight: 400;
+      letter-spacing: 0.05em; transition: all 0.3s;
+      border: 2px solid var(--green);
+    }
+    .btn-primary:hover { background: var(--green-light); border-color: var(--green-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(61,90,62,0.2); }
+    .btn-outline {
+      background: transparent; color: var(--green);
+      padding: 14px 36px; border-radius: 30px;
+      text-decoration: none; font-size: 0.95rem; font-weight: 400;
+      letter-spacing: 0.05em; transition: all 0.3s;
+      border: 2px solid var(--green);
+    }
+    .btn-outline:hover { background: var(--green); color: var(--white); transform: translateY(-2px); }
+
+    .leaf {
+      position: absolute; opacity: 0.15;
+      font-size: 2.5rem; animation: float 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .leaf:nth-child(1) { top: 15%; right: 10%; animation-delay: 0s; }
+    .leaf:nth-child(2) { top: 60%; left: 8%; animation-delay: 2s; font-size: 1.8rem; }
+    .leaf:nth-child(3) { bottom: 22%; right: 18%; animation-delay: 4s; font-size: 2rem; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(8deg); }
+    }
+
+    .scroll-hint {
+      position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: var(--text-light); font-size: 0.75rem; letter-spacing: 0.1em;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .scroll-hint::after { content: '\2193'; font-size: 1.1rem; color: var(--green-light); }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(7px); }
+    }
+
+    /* SECTIONS */
+    section { padding: 100px 40px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--brown-light); margin-bottom: 12px; display: block;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--green); margin-bottom: 20px; line-height: 1.3;
+    }
+    .section-divider {
+      width: 60px; height: 2px; background: var(--green-pale);
+      margin-bottom: 40px;
+    }
+
+    /* ABOUT */
+    #about { background: var(--cream); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .about-img-wrap { position: relative; }
+    .about-img-placeholder {
+      width: 100%; aspect-ratio: 3/4;
+      background: linear-gradient(160deg, #c8dbc9 0%, #a8c8a9 55%, #7a9e7e 100%);
+      border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; position: relative; overflow: hidden;
+    }
+    .about-img-placeholder::before {
+      content: '';
+      position: absolute; width: 180px; height: 180px;
+      border-radius: 50%; border: 1px solid rgba(255,255,255,0.3);
+      top: 50%; left: 50%; transform: translate(-50%,-60%);
+    }
+    .about-img-placeholder::after {
+      content: '';
+      position: absolute; width: 120px; height: 120px;
+      border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
+      top: 50%; left: 50%; transform: translate(-50%,-60%);
+    }
+    .about-placeholder-svg { position: relative; z-index: 1; }
+    .about-placeholder-label {
+      font-size: 0.78rem; color: rgba(255,255,255,0.7);
+      letter-spacing: 0.12em; text-align: center; position: relative; z-index: 1;
+    }
+    .about-badge-wrap {
+      position: absolute; bottom: -20px;
+      background: var(--white); border-radius: 16px;
+      padding: 16px 24px; box-shadow: 0 8px 32px rgba(61,90,62,0.12);
+    }
+    body:not(.en) .about-badge-wrap { left: -20px; }
+    body.en .about-badge-wrap { right: -20px; }
+    .about-badge-wrap strong { display: block; font-size: 1.8rem; color: var(--green); font-family: 'Playfair Display', serif; }
+    .about-badge-wrap span { font-size: 0.8rem; color: var(--text-light); }
+    .about-text p { color: var(--text-light); line-height: 1.9; margin-bottom: 16px; font-size: 1.02rem; }
+    .values-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .values-list span {
+      background: var(--green-pale); color: var(--green);
+      padding: 6px 16px; border-radius: 20px; font-size: 0.85rem;
+    }
+
+    /* SERVICES */
+    #services { background: var(--bg); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--cream); border-radius: 20px;
+      padding: 36px 28px; text-align: center;
+      border: 1px solid rgba(61,90,62,0.08);
+      transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; right: 0; left: 0;
+      height: 4px;
+      background: linear-gradient(to left, var(--green-pale), var(--green-light));
+      transform: scaleX(0); transition: transform 0.3s;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(61,90,62,0.12); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon { font-size: 2.8rem; margin-bottom: 16px; display: block; }
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; color: var(--green); margin-bottom: 12px;
+    }
+    .service-card p { color: var(--text-light); font-size: 0.88rem; line-height: 1.7; }
+    .service-price { display: inline-block; margin-top: 16px; font-size: 0.85rem; color: var(--brown-light); font-weight: 500; }
+
+    /* CHAKRAS */
+    #chakras { background: var(--cream); }
+    .chakras-intro { color: var(--text-light); max-width: 600px; line-height: 1.8; margin-bottom: 40px; }
+    .chakras-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 14px;
+    }
+    .chakra-item {
+      text-align: center; padding: 22px 8px;
+      border-radius: 16px; background: var(--bg);
+      transition: transform 0.3s;
+    }
+    .chakra-item:hover { transform: scale(1.06); }
+    .chakra-circle {
+      width: 52px; height: 52px; border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+    .chakra-item h4 { font-size: 0.73rem; color: var(--green); margin-bottom: 4px; font-weight: 500; }
+    .chakra-item p { font-size: 0.68rem; color: var(--text-light); line-height: 1.5; }
+    .c1 .chakra-circle { background: var(--chakra1); }
+    .c2 .chakra-circle { background: var(--chakra2); }
+    .c3 .chakra-circle { background: var(--chakra3); }
+    .c4 .chakra-circle { background: var(--chakra4); }
+    .c5 .chakra-circle { background: var(--chakra5); }
+    .c6 .chakra-circle { background: var(--chakra6); }
+    .c7 .chakra-circle { background: var(--chakra7); }
+
+    /* MEDITATIONS */
+    #meditations { background: linear-gradient(135deg, #e8f0e8 0%, #f7f2ea 100%); }
+    .med-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .med-list { display: flex; flex-direction: column; gap: 14px; }
+    .med-item {
+      background: var(--white); border-radius: 14px; padding: 20px 22px;
+      display: flex; align-items: flex-start; gap: 16px;
+      border: 1px solid rgba(61,90,62,0.08); transition: all 0.3s;
+    }
+    .med-item:hover { box-shadow: 0 8px 24px rgba(61,90,62,0.1); }
+    .med-icon { font-size: 1.7rem; flex-shrink: 0; margin-top: 2px; }
+    .med-item h4 { font-size: 0.98rem; color: var(--green); margin-bottom: 5px; font-family: 'Playfair Display', serif; }
+    .med-item p { font-size: 0.84rem; color: var(--text-light); line-height: 1.6; }
+    .med-visual {
+      background: linear-gradient(135deg, #c8dbc9, #a8c8a9);
+      border-radius: 24px; padding: 48px 32px; text-align: center;
+    }
+    .med-visual .big-icon { font-size: 5rem; display: block; margin-bottom: 20px; }
+    .med-visual p { color: var(--green); font-style: italic; font-family: 'Playfair Display', serif; font-size: 1.1rem; line-height: 1.7; }
+
+    /* BOOKING */
+    #booking { background: var(--bg2); }
+    .booking-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start; }
+    .booking-info h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--green); margin-bottom: 14px; }
+    .booking-info p { color: var(--text-light); line-height: 1.8; margin-bottom: 24px; }
+    .booking-features { display: flex; flex-direction: column; gap: 12px; }
+    .booking-feat { display: flex; align-items: center; gap: 12px; font-size: 0.88rem; color: var(--text-light); }
+    .booking-feat .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-light); flex-shrink: 0; }
+    .booking-form { background: var(--white); border-radius: 24px; padding: 38px 34px; box-shadow: 0 8px 40px rgba(61,90,62,0.08); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 0.8rem; color: var(--text-light); margin-bottom: 6px; letter-spacing: 0.04em; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 11px 15px;
+      border: 1.5px solid #ddd4c4; border-radius: 10px;
+      background: var(--bg); color: var(--text);
+      font-family: inherit; font-size: 0.93rem;
+      transition: border-color 0.2s; outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--green-light); }
+    .form-group textarea { height: 90px; resize: none; }
+    .form-submit {
+      width: 100%; padding: 14px; background: var(--green);
+      color: var(--white); border: none; border-radius: 10px;
+      font-size: 1rem; font-family: inherit; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .form-submit:hover { background: var(--green-light); }
+    .form-success { display: none; text-align: center; padding: 20px; color: var(--green); font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+    .form-success .check { font-size: 3rem; display: block; margin-bottom: 12px; }
+
+    /* TESTIMONIALS */
+    #testimonials { background: var(--green); color: var(--white); }
+    #testimonials .section-title { color: var(--green-pale); }
+    #testimonials .section-label { color: rgba(255,255,255,0.55); }
+    #testimonials .section-divider { background: rgba(255,255,255,0.18); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    .testi-card {
+      background: rgba(255,255,255,0.08); border-radius: 20px;
+      padding: 30px 26px; border: 1px solid rgba(255,255,255,0.1);
+    }
+    .testi-stars { color: #f0c040; font-size: 0.9rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .testi-card p { color: rgba(255,255,255,0.85); line-height: 1.8; font-style: italic; margin-bottom: 18px; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--green-light); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+    .testi-name strong { display: block; font-size: 0.88rem; color: var(--white); }
+    .testi-name span { font-size: 0.78rem; color: rgba(255,255,255,0.5); }
+
+    /* BLOG */
+    #blog { background: var(--cream); }
+    .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; }
+    .blog-card { background: var(--white); border-radius: 20px; overflow: hidden; border: 1px solid rgba(61,90,62,0.08); transition: all 0.3s; }
+    .blog-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(61,90,62,0.1); }
+    .blog-img { height: 175px; display: flex; align-items: center; justify-content: center; font-size: 3.8rem; }
+    .blog-img.b1 { background: linear-gradient(135deg, #c8dbc9, #a8c8a9); }
+    .blog-img.b2 { background: linear-gradient(135deg, #ede5d8, #d4b896); }
+    .blog-img.b3 { background: linear-gradient(135deg, #d8e8ff, #b0c8f0); }
+    .blog-body { padding: 22px; }
+    .blog-tag { font-size: 0.73rem; color: var(--brown-light); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; display: block; }
+    .blog-card h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--green); margin-bottom: 10px; line-height: 1.4; }
+    .blog-card p { font-size: 0.85rem; color: var(--text-light); line-height: 1.7; }
+    .blog-meta { margin-top: 14px; font-size: 0.78rem; color: var(--text-light); display: flex; gap: 12px; }
+
+    /* BLOG - clickable cards */
+    .blog-card { cursor: pointer; }
+    .blog-read-btn {
+      display: inline-block; margin-top: 14px;
+      font-size: 0.8rem; color: var(--green-light);
+      border-bottom: 1px solid var(--green-pale);
+      letter-spacing: 0.05em; transition: color 0.2s, border-color 0.2s;
+    }
+    .blog-card:hover .blog-read-btn { color: var(--green); border-color: var(--green); }
+
+    /* DRAFT BLOG CARD */
+    .blog-card.blog-draft {
+      border: 2px dashed var(--green-pale);
+      background: linear-gradient(135deg, var(--bg), var(--cream));
+      position: relative;
+    }
+    .blog-draft-img {
+      height: 175px; display: flex; align-items: center; justify-content: center;
+      font-size: 2.8rem; flex-direction: column; gap: 8px;
+      background: linear-gradient(135deg, #e8d0f5, #c8a0e0);
+      color: var(--white);
+    }
+    .blog-draft-label {
+      font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
+      background: rgba(255,255,255,0.3); padding: 3px 12px; border-radius: 20px;
+      font-family: 'Heebo', sans-serif; font-weight: 400;
+    }
+    .blog-draft-badge {
+      display: inline-block; background: var(--brown-light); color: var(--white);
+      font-size: 0.67rem; padding: 2px 10px; border-radius: 20px;
+      letter-spacing: 0.06em; margin-bottom: 8px;
+    }
+    .blog-draft-cta {
+      margin-top: 14px; font-size: 0.82rem; color: var(--green);
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 8px; font-weight: 400;
+      background: var(--green-pale); border: none; font-family: inherit; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .blog-card.blog-draft:hover .blog-draft-cta { background: var(--green-pale); filter: brightness(0.95); }
+
+    /* ADD ARTICLE BUTTON */
+    .add-article-btn {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 22px; border-radius: 14px; margin-top: 10px;
+      border: 2px dashed var(--green-pale); background: transparent;
+      color: var(--text-light); font-family: inherit; font-size: 0.9rem;
+      cursor: pointer; transition: all 0.25s; width: 100%; justify-content: center;
+    }
+    .add-article-btn:hover { border-color: var(--green-light); background: var(--green-pale); color: var(--green); }
+    .add-article-btn .plus { font-size: 1.3rem; line-height: 1; }
+
+    /* USER ARTICLE CARDS */
+    .blog-card.user-article { position: relative; }
+    .delete-article-btn {
+      position: absolute; top: 10px; left: 10px; z-index: 2;
+      background: rgba(255,255,255,0.9); border: none; border-radius: 50%;
+      width: 28px; height: 28px; font-size: 0.75rem; cursor: pointer;
+      color: var(--text-light); opacity: 0; transition: opacity 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    body.en .delete-article-btn { left: auto; right: 10px; }
+    .blog-card.user-article:hover .delete-article-btn { opacity: 1; }
+
+    /* ARTICLE READER MODAL */
+    #article-reader-overlay {
+      position: fixed; inset: 0; z-index: 3100;
+      background: rgba(0,0,0,0.55); backdrop-filter: blur(5px);
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 40px 20px; opacity: 0; pointer-events: none;
+      transition: opacity 0.3s; overflow-y: auto;
+    }
+    #article-reader-overlay.show { opacity: 1; pointer-events: all; }
+    .article-reader {
+      background: var(--cream); border-radius: 24px; padding: 50px 48px;
+      max-width: 740px; width: 100%; position: relative;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.18);
+      animation: popIn 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .article-reader-close {
+      position: absolute; top: 18px; left: 20px;
+      background: none; border: none; font-size: 1rem;
+      cursor: pointer; color: var(--text-light); padding: 6px 10px;
+      border-radius: 8px; transition: background 0.2s;
+    }
+    body.en .article-reader-close { left: auto; right: 20px; }
+    .article-reader-close:hover { background: var(--green-pale); }
+    .article-reader-tag {
+      font-size: 0.72rem; color: var(--brown-light); letter-spacing: 0.12em;
+      text-transform: uppercase; margin-bottom: 14px; display: block;
+    }
+    .article-reader h2 {
+      font-family: 'Playfair Display', serif; font-size: 1.8rem;
+      color: var(--green); line-height: 1.35; margin-bottom: 8px;
+    }
+    .article-reader-meta {
+      font-size: 0.8rem; color: var(--text-light); margin-bottom: 30px;
+      padding-bottom: 24px; border-bottom: 1px solid var(--green-pale);
+    }
+    .article-reader-body { font-size: 0.95rem; line-height: 1.95; color: var(--text); }
+    .article-reader-body p { margin-bottom: 18px; }
+    .article-reader-body h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.1rem;
+      color: var(--green); margin: 28px 0 10px;
+    }
+
+    /* ARTICLE WRITER MODAL */
+    #article-write-overlay {
+      position: fixed; inset: 0; z-index: 3200;
+      background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; opacity: 0; pointer-events: none;
+      transition: opacity 0.3s; overflow-y: auto;
+    }
+    #article-write-overlay.show { opacity: 1; pointer-events: all; }
+    .article-write-modal {
+      background: var(--cream); border-radius: 24px; padding: 40px 36px;
+      max-width: 620px; width: 100%; position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      animation: popIn 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .article-write-modal h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.25rem;
+      color: var(--green); margin-bottom: 22px;
+    }
+    .article-write-close {
+      position: absolute; top: 14px; left: 16px;
+      background: none; border: none; font-size: 1.1rem;
+      cursor: pointer; color: var(--text-light); padding: 6px 10px;
+      border-radius: 8px; transition: background 0.2s;
+    }
+    body.en .article-write-close { left: auto; right: 16px; }
+    .article-write-close:hover { background: var(--green-pale); }
+    .article-field { margin-bottom: 15px; }
+    .article-field label { display: block; font-size: 0.78rem; color: var(--text-light); margin-bottom: 5px; letter-spacing: 0.04em; }
+    .article-field input, .article-field select, .article-field textarea {
+      width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1.5px solid var(--green-pale); background: var(--white);
+      font-family: inherit; font-size: 0.88rem; color: var(--text); outline: none;
+    }
+    .article-field input:focus, .article-field select:focus, .article-field textarea:focus { border-color: var(--green-light); }
+    .article-field textarea { height: 150px; resize: vertical; }
+    .article-write-save {
+      width: 100%; padding: 12px; background: var(--green); color: var(--white);
+      border: none; border-radius: 10px; font-family: inherit; font-size: 0.95rem;
+      cursor: pointer; transition: background 0.2s; margin-top: 4px;
+    }
+    .article-write-save:hover { background: var(--green-light); }
+
+    /* CONTACT */
+    #contact { background: var(--bg); }
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .contact-info p { color: var(--text-light); line-height: 1.8; margin-bottom: 28px; }
+    .contact-items { display: flex; flex-direction: column; gap: 14px; }
+    .contact-item {
+      display: flex; align-items: center; gap: 16px;
+      padding: 14px 18px; background: var(--cream); border-radius: 12px;
+      border: 1px solid rgba(61,90,62,0.08);
+    }
+    .ci-icon { font-size: 1.3rem; }
+    .ci-label { font-size: 0.72rem; color: var(--text-light); margin-bottom: 2px; }
+    .ci-val { font-size: 0.92rem; color: var(--green); }
+    .social-row { display: flex; gap: 10px; margin-top: 22px; }
+    .social-btn {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--green-pale); display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; text-decoration: none; transition: all 0.2s;
+    }
+    .social-btn:hover { background: var(--green-light); transform: scale(1.1); }
+    .contact-form { background: var(--cream); border-radius: 24px; padding: 34px; border: 1px solid rgba(61,90,62,0.1); }
+
+    /* FOOTER */
+    footer {
+      background: #2a3d2b; color: rgba(255,255,255,0.65);
+      padding: 50px 40px 28px; text-align: center;
+    }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--white); margin-bottom: 10px; }
+    .footer-logo span { color: var(--brown-light); }
+    .footer-tagline { font-size: 0.88rem; margin-bottom: 28px; font-style: italic; color: var(--green-pale); }
+    .footer-links { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+    .footer-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.83rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--white); }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+
+    /* MOBILE */
+    @media (max-width: 860px) {
+      header { padding: 0 20px; }
+      .nav-menu {
+        display: none; flex-direction: column; gap: 0;
+        position: fixed; top: 72px; right: 0; left: 0; bottom: 0;
+        background: var(--bg); padding: 28px; z-index: 999;
+      }
+      .nav-menu.open { display: flex; }
+      .nav-menu li { border-bottom: 1px solid var(--green-pale); padding: 14px 0; }
+      .hamburger { display: flex; }
+      .about-grid, .booking-wrap, .contact-wrap, .med-grid { grid-template-columns: 1fr; gap: 36px; }
+      .form-row { grid-template-columns: 1fr; }
+      .chakras-grid { grid-template-columns: repeat(4, 1fr); }
+      section { padding: 70px 22px; }
+    }
+    @media (max-width: 480px) {
+      .chakras-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* ANIMATIONS */
+    .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in:nth-child(2) { transition-delay: 0.1s; }
+    .fade-in:nth-child(3) { transition-delay: 0.2s; }
+    .fade-in:nth-child(4) { transition-delay: 0.3s; }
+
+    /* ===== TOOLS SECTION ===== */
+    #tools { background: linear-gradient(160deg, #1b2d1c 0%, #2a3d2b 100%); color: var(--white); }
+    #tools .section-title { color: var(--green-pale); }
+    #tools .section-label { color: rgba(255,255,255,0.45); }
+    #tools .section-divider { background: rgba(255,255,255,0.15); }
+    .tools-tabs {
+      display: flex; gap: 6px; margin-bottom: 44px;
+      background: rgba(255,255,255,0.06); border-radius: 14px; padding: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex: 1; padding: 12px 16px; border-radius: 10px; border: none;
+      background: transparent; color: rgba(255,255,255,0.55);
+      font-family: inherit; font-size: 0.88rem; cursor: pointer;
+      transition: all 0.25s; white-space: nowrap; min-width: 100px;
+    }
+    .tab-btn.active { background: var(--green); color: var(--white); }
+    .tab-btn:hover:not(.active) { color: var(--white); background: rgba(255,255,255,0.1); }
+    .tool-panel { display: none; }
+    .tool-panel.active { display: block; animation: fadePanel 0.4s ease; }
+    @keyframes fadePanel { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* BREATHING */
+    .breath-wrap { display: flex; flex-direction: column; align-items: center; gap: 36px; }
+    .breath-rings {
+      width: 260px; height: 260px; position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .breath-ring-outer {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 1px solid rgba(200,219,201,0.18);
+    }
+    .breath-ring-mid {
+      position: absolute; inset: 30px; border-radius: 50%;
+      border: 1px solid rgba(200,219,201,0.12);
+    }
+    .breath-circle {
+      width: 150px; height: 150px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(107,143,108,0.95) 0%, rgba(61,90,62,0.75) 100%);
+      box-shadow: 0 0 60px rgba(107,143,108,0.3);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transform: scale(1);
+      transition: transform 4s linear;
+      z-index: 1;
+    }
+    .breath-phase-lbl { font-size: 0.7rem; color: rgba(255,255,255,0.7); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 4px; }
+    .breath-count-num { font-size: 2.4rem; color: var(--white); font-family: 'Playfair Display', serif; line-height: 1; }
+    .breath-pattern-row { display: flex; gap: 28px; }
+    .bpr-item { text-align: center; opacity: 0.3; transition: opacity 0.4s; }
+    .bpr-item.cur { opacity: 1; }
+    .bpr-lbl { font-size: 0.65rem; letter-spacing: 0.12em; color: rgba(255,255,255,0.5); display: block; margin-bottom: 4px; text-transform: uppercase; }
+    .bpr-num { font-size: 1.3rem; color: var(--green-pale); font-family: 'Playfair Display', serif; display: block; }
+    .breath-start-btn {
+      padding: 13px 44px; border-radius: 30px;
+      background: transparent; color: var(--white);
+      border: 2px solid rgba(200,219,201,0.45); font-family: inherit;
+      font-size: 0.95rem; cursor: pointer; letter-spacing: 0.05em; transition: all 0.2s;
+    }
+    .breath-start-btn:hover { background: var(--green-light); border-color: var(--green-light); }
+
+    /* TIMER */
+    .timer-wrap { display: flex; flex-direction: column; align-items: center; gap: 28px; max-width: 380px; margin: 0 auto; }
+    .timer-presets { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .timer-preset-btn {
+      padding: 8px 18px; border-radius: 20px;
+      border: 1.5px solid rgba(200,219,201,0.35);
+      background: transparent; color: rgba(255,255,255,0.65);
+      font-family: inherit; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+    }
+    .timer-preset-btn:hover, .timer-preset-btn.sel { background: var(--green-light); border-color: var(--green-light); color: var(--white); }
+    .timer-ring { position: relative; width: 210px; height: 210px; }
+    .timer-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+    .t-track { fill: none; stroke: rgba(255,255,255,0.1); stroke-width: 5; }
+    .t-prog { fill: none; stroke: var(--green-light); stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+    .timer-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .timer-digits { font-size: 2.8rem; font-family: 'Playfair Display', serif; color: var(--white); line-height: 1; }
+    .timer-sub { font-size: 0.7rem; color: rgba(255,255,255,0.38); letter-spacing: 0.12em; margin-top: 6px; }
+    .timer-btns { display: flex; gap: 10px; }
+    .t-btn { padding: 11px 26px; border-radius: 30px; font-family: inherit; font-size: 0.88rem; cursor: pointer; transition: all 0.2s; }
+    .t-start { background: var(--green); color: var(--white); border: 2px solid var(--green); }
+    .t-start:hover { background: var(--green-light); border-color: var(--green-light); }
+    .t-reset { background: transparent; color: rgba(255,255,255,0.55); border: 2px solid rgba(255,255,255,0.2); }
+    .t-reset:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+    .timer-done-msg { display: none; text-align: center; padding: 16px 0 0; font-family: 'Playfair Display', serif; color: var(--green-pale); font-size: 1rem; }
+
+    /* CHAKRA QUIZ */
+    .quiz-inner { max-width: 680px; margin: 0 auto; }
+    .quiz-q {
+      margin-bottom: 14px; padding: 18px 20px;
+      background: rgba(255,255,255,0.05); border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .quiz-q-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .quiz-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+    .quiz-q-text { font-size: 0.9rem; color: rgba(255,255,255,0.85); line-height: 1.5; }
+    .quiz-options { display: flex; gap: 5px; margin-top: 10px; }
+    .quiz-opt-lbl { flex: 1; text-align: center; cursor: pointer; }
+    .quiz-opt-lbl input { display: none; }
+    .quiz-opt-inner {
+      display: block; padding: 8px 4px; border-radius: 8px;
+      border: 1.5px solid rgba(255,255,255,0.13);
+      color: rgba(255,255,255,0.45); font-size: 0.8rem; transition: all 0.2s;
+      background: rgba(255,255,255,0.03);
+    }
+    .quiz-opt-lbl input:checked ~ .quiz-opt-inner { background: var(--green-light); border-color: var(--green-light); color: var(--white); }
+    .quiz-opt-lbl:hover .quiz-opt-inner { border-color: rgba(255,255,255,0.4); color: var(--white); }
+    .quiz-submit-btn {
+      width: 100%; padding: 14px; margin-top: 10px;
+      background: var(--green-light); color: var(--white); border: none; border-radius: 12px;
+      font-family: inherit; font-size: 1rem; cursor: pointer; transition: background 0.2s;
+    }
+    .quiz-submit-btn:hover { background: var(--green); }
+    .quiz-result-box {
+      display: none; text-align: center; padding: 40px 28px;
+      background: rgba(255,255,255,0.06); border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .qr-icon { font-size: 4rem; display: block; margin-bottom: 14px; }
+    .qr-chakra-circle { width: 20px; height: 20px; border-radius: 50%; display: inline-block; vertical-align: middle; margin-left: 8px; }
+    .qr-name { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--green-pale); margin-bottom: 14px; }
+    .qr-desc { color: rgba(255,255,255,0.72); line-height: 1.8; max-width: 480px; margin: 0 auto 22px; }
+    .quiz-retry-btn {
+      padding: 10px 28px; border-radius: 20px;
+      background: transparent; color: rgba(255,255,255,0.65);
+      border: 1.5px solid rgba(255,255,255,0.25); font-family: inherit; cursor: pointer; transition: all 0.2s;
+    }
+    .quiz-retry-btn:hover { color: var(--white); border-color: rgba(255,255,255,0.55); }
+
+    /* ===== LOADING SCREEN ===== */
+    #loading-screen {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 18px;
+      transition: opacity 0.9s ease;
+    }
+    #loading-screen.fade-out { opacity: 0; pointer-events: none; }
+    .loading-logo-txt { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--green); }
+    .loading-logo-txt span { color: var(--brown-light); font-style: italic; }
+    .loading-dots { display: flex; gap: 8px; }
+    .ld { width: 8px; height: 8px; border-radius: 50%; background: var(--green-light); animation: ldot 1.3s infinite ease-in-out; }
+    .ld:nth-child(2) { animation-delay: 0.2s; }
+    .ld:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes ldot { 0%,80%,100%{transform:scale(0.4);opacity:0.3} 40%{transform:scale(1);opacity:1} }
+
+    /* ===== AMBIENT MUSIC BUTTON ===== */
+    .music-fab {
+      position: fixed; bottom: 28px; left: 28px; z-index: 800;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--green); color: var(--white);
+      border: none; font-size: 1.3rem; cursor: pointer;
+      box-shadow: 0 4px 18px rgba(61,90,62,0.35);
+      transition: all 0.3s; display: flex; align-items: center; justify-content: center;
+    }
+    body.en .music-fab { left: auto; right: 28px; }
+    .music-fab:hover { background: var(--green-light); transform: scale(1.08); }
+    .music-fab.playing { animation: music-pulse 2.5s ease-in-out infinite; }
+    @keyframes music-pulse { 0%,100%{box-shadow:0 4px 18px rgba(61,90,62,0.35)} 50%{box-shadow:0 4px 32px rgba(61,90,62,0.65)} }
+    .music-tip {
+      position: fixed; bottom: 90px; left: 14px; z-index: 801;
+      background: rgba(42,61,43,0.92); color: var(--white);
+      padding: 7px 13px; border-radius: 8px; font-size: 0.78rem;
+      white-space: nowrap; pointer-events: none;
+      opacity: 0; transition: opacity 0.25s;
+    }
+    body.en .music-tip { left: auto; right: 14px; }
+
+    /* ===== NEWSLETTER POPUP ===== */
+    #nl-overlay {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,0.55); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.4s;
+    }
+    #nl-overlay.show { opacity: 1; pointer-events: all; }
+    .nl-card {
+      background: var(--cream); border-radius: 28px;
+      max-width: 460px; width: 100%; padding: 50px 40px 40px;
+      text-align: center; position: relative;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.18);
+      animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes popIn { from{transform:scale(0.85);opacity:0} to{transform:scale(1);opacity:1} }
+    .nl-close-btn {
+      position: absolute; top: 14px; left: 16px;
+      background: none; border: none; font-size: 1.2rem;
+      cursor: pointer; color: var(--text-light); padding: 6px 10px; border-radius: 8px;
+      transition: background 0.2s;
+    }
+    body.en .nl-close-btn { left: auto; right: 16px; }
+    .nl-close-btn:hover { background: var(--green-pale); }
+    .nl-icon { font-size: 3rem; display: block; margin-bottom: 14px; }
+    .nl-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--green); margin-bottom: 10px; }
+    .nl-sub { color: var(--text-light); font-size: 0.88rem; line-height: 1.7; margin-bottom: 14px; }
+    .nl-offer { background: var(--green-pale); color: var(--green); border-radius: 10px; padding: 10px 16px; font-size: 0.85rem; margin-bottom: 18px; font-weight: 400; }
+    .nl-email {
+      width: 100%; padding: 12px 16px; border: 1.5px solid #ddd4c4;
+      border-radius: 10px; background: var(--bg); font-family: inherit;
+      font-size: 0.95rem; outline: none; color: var(--text); margin-bottom: 10px;
+      transition: border-color 0.2s; direction: ltr; text-align: left;
+    }
+    .nl-email:focus { border-color: var(--green-light); }
+    .nl-submit {
+      width: 100%; padding: 13px; background: var(--green); color: var(--white);
+      border: none; border-radius: 10px; font-family: inherit; font-size: 0.95rem;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .nl-submit:hover { background: var(--green-light); }
+    .nl-skip { margin-top: 12px; font-size: 0.8rem; color: var(--text-light); cursor: pointer; text-decoration: underline; display: block; }
+
+    /* ===== COUNTDOWN BANNER ===== */
+    .countdown-banner {
+      display: inline-flex; flex-direction: column; align-items: center; gap: 10px;
+      background: rgba(61,90,62,0.1); border: 1px solid rgba(61,90,62,0.18);
+      border-radius: 18px; padding: 18px 28px; margin-top: 28px;
+    }
+    .cd-top { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brown-light); }
+    .cd-event-name { font-family: 'Playfair Display', serif; color: var(--green); font-size: 1rem; }
+    .cd-units { display: flex; gap: 6px; align-items: center; }
+    .cd-unit { text-align: center; min-width: 52px; background: var(--green); border-radius: 10px; padding: 8px 6px; }
+    .cd-num { font-size: 1.5rem; font-family: 'Playfair Display', serif; color: var(--white); display: block; line-height: 1; }
+    .cd-lbl { font-size: 0.58rem; color: rgba(255,255,255,0.62); letter-spacing: 0.1em; display: block; margin-top: 3px; text-transform: uppercase; }
+    .cd-sep { font-size: 1.3rem; color: var(--green); opacity: 0.4; font-weight: bold; }
+
+    /* ===== GALLERY ===== */
+    #gallery { background: var(--bg2); }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .gallery-item {
+      border-radius: 18px; overflow: hidden; position: relative;
+      cursor: pointer; transition: transform 0.3s;
+    }
+    .gallery-item.wide { grid-column: span 2; }
+    .gallery-item:hover { transform: scale(0.985); box-shadow: 0 12px 36px rgba(0,0,0,0.12); }
+    .gallery-thumb {
+      width: 100%; height: 210px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem; transition: transform 0.5s;
+    }
+    .gallery-item.wide .gallery-thumb { height: 270px; }
+    .gallery-item:hover .gallery-thumb { transform: scale(1.07); }
+    .g1 { background: linear-gradient(135deg,#c8dbc9,#8aad8b); }
+    .g2 { background: linear-gradient(135deg,#f0e8d0,#c4956a); }
+    .g3 { background: linear-gradient(135deg,#e0d0f0,#b096d4); }
+    .g4 { background: linear-gradient(135deg,#d0e8f0,#8ab8d4); }
+    .g5 { background: linear-gradient(135deg,#f4d8e0,#d48096); }
+    .gallery-cap {
+      position: absolute; bottom: 0; right: 0; left: 0;
+      background: linear-gradient(transparent, rgba(30,46,31,0.78));
+      padding: 28px 16px 14px; opacity: 0; transition: opacity 0.3s;
+    }
+    .gallery-item:hover .gallery-cap { opacity: 1; }
+    .gallery-cap span { color: var(--white); font-family: 'Playfair Display', serif; font-size: 0.9rem; }
+
+    /* ===== FAQ ===== */
+    #faq { background: var(--bg); }
+    .faq-list { max-width: 740px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: var(--cream); border-radius: 14px; border: 1px solid rgba(61,90,62,0.08); overflow: hidden; }
+    .faq-question {
+      width: 100%; text-align: right; padding: 20px 22px;
+      background: none; border: none; font-family: inherit;
+      font-size: 0.97rem; color: var(--green); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    body.en .faq-question { text-align: left; flex-direction: row-reverse; }
+    .faq-arrow { font-size: 0.72rem; color: var(--green-light); transition: transform 0.3s; flex-shrink: 0; }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+    .faq-answer {
+      max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s;
+      padding: 0 22px; color: var(--text-light); font-size: 0.9rem; line-height: 1.85;
+    }
+    .faq-item.open .faq-answer { max-height: 200px; padding: 0 22px 18px; }
+
+    /* ===== BEGINNERS SECTION ===== */
+    #beginners { background: var(--cream); }
+    .beginners-wrap {
+      display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: start;
+    }
+    .beginners-strips { display: flex; flex-direction: column; gap: 16px; }
+    .beginner-strip {
+      display: flex; align-items: flex-start; gap: 20px;
+      background: var(--white); border-radius: 18px; padding: 24px 22px;
+      border: 1px solid rgba(61,90,62,0.08); transition: all 0.3s;
+      cursor: pointer; text-align: right;
+    }
+    body.en .beginner-strip { text-align: left; }
+    .beginner-strip:hover { box-shadow: 0 10px 32px rgba(61,90,62,0.1); transform: translateX(-5px); }
+    body.en .beginner-strip:hover { transform: translateX(5px); }
+    .strip-num {
+      font-family: 'Playfair Display', serif; font-size: 2rem;
+      color: var(--green-pale); font-weight: 400; line-height: 1;
+      flex-shrink: 0; min-width: 36px;
+    }
+    .beginner-strip.active .strip-num { color: var(--green); }
+    .strip-body { flex: 1; }
+    .strip-icon { font-size: 1.5rem; margin-bottom: 6px; display: block; }
+    .strip-body h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--green); margin-bottom: 6px; }
+    .strip-body p { font-size: 0.85rem; color: var(--text-light); line-height: 1.65; }
+    .strip-steps {
+      display: none; margin-top: 14px;
+      border-top: 1px solid var(--green-pale); padding-top: 14px;
+    }
+    .beginner-strip.active .strip-steps { display: block; }
+    .strip-steps ol { padding-right: 18px; }
+    body.en .strip-steps ol { padding-right: 0; padding-left: 18px; }
+    .strip-steps li { font-size: 0.83rem; color: var(--text-light); line-height: 1.8; margin-bottom: 2px; }
+    .strip-cta {
+      display: inline-block; margin-top: 12px;
+      font-size: 0.82rem; color: var(--green); text-decoration: none;
+      border-bottom: 1px solid var(--green-pale); padding-bottom: 1px; transition: border-color 0.2s;
+    }
+    .strip-cta:hover { border-color: var(--green); }
+
+    .beginners-right { }
+    .beginners-right-card {
+      background: linear-gradient(160deg, #c8dbc9 0%, #a8c8a9 100%);
+      border-radius: 24px; padding: 40px 32px; position: sticky; top: 90px;
+    }
+    .beginners-right-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--green); margin-bottom: 14px; }
+    .beginners-right-card p { color: var(--green); opacity: 0.8; font-size: 0.9rem; line-height: 1.7; margin-bottom: 20px; }
+    .quick-tips { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .quick-tip { display: flex; gap: 12px; align-items: flex-start; }
+    .qt-icon { font-size: 1.1rem; flex-shrink: 0; }
+    .qt-text { font-size: 0.84rem; color: #2a3d2b; line-height: 1.5; }
+
+    /* ===== RESOURCES SECTION ===== */
+    #resources { background: var(--bg2); }
+    .resources-intro { color: var(--text-light); max-width: 600px; line-height: 1.8; margin-bottom: 44px; }
+    .resources-categories { display: flex; flex-direction: column; gap: 40px; }
+    .res-category h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--green);
+      margin-bottom: 18px; display: flex; align-items: center; gap: 10px;
+    }
+    .res-cat-line { flex: 1; height: 1px; background: var(--green-pale); }
+    .res-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .res-card {
+      background: var(--white); border-radius: 16px; padding: 20px 18px;
+      border: 1px solid rgba(61,90,62,0.08); transition: all 0.3s;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .res-card:hover { box-shadow: 0 8px 24px rgba(61,90,62,0.1); transform: translateY(-3px); }
+    .res-card-top { display: flex; align-items: center; gap: 10px; }
+    .res-platform-badge {
+      font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 20px; font-weight: 500; flex-shrink: 0;
+    }
+    .badge-yt { background: #ffe5e5; color: #d44; }
+    .badge-ig { background: #f0e5ff; color: #906; }
+    .badge-web { background: #e5f0ff; color: #447; }
+    .badge-pod { background: #fff5e5; color: #a70; }
+    .badge-book { background: #e5ffe8; color: #2a6b2f; }
+
+    /* ===== ADD BOOK FEATURE ===== */
+    .add-book-btn {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 22px; border-radius: 14px;
+      border: 2px dashed var(--green-pale); background: transparent;
+      color: var(--green-light); font-family: inherit; font-size: 0.9rem;
+      cursor: pointer; transition: all 0.25s; width: 100%;
+      justify-content: center; margin-top: 4px;
+    }
+    .add-book-btn:hover { border-color: var(--green-light); background: var(--green-pale); color: var(--green); }
+    .add-book-btn .plus { font-size: 1.3rem; line-height: 1; }
+
+    #book-modal-overlay {
+      position: fixed; inset: 0; z-index: 3000;
+      background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    #book-modal-overlay.show { opacity: 1; pointer-events: all; }
+    .book-modal {
+      background: var(--cream); border-radius: 24px; padding: 40px 36px;
+      max-width: 500px; width: 100%; position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      animation: popIn 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .book-modal h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.3rem;
+      color: var(--green); margin-bottom: 22px;
+    }
+    .book-modal-close {
+      position: absolute; top: 14px; left: 16px;
+      background: none; border: none; font-size: 1.1rem;
+      cursor: pointer; color: var(--text-light); padding: 6px 10px;
+      border-radius: 8px; transition: background 0.2s;
+    }
+    body.en .book-modal-close { left: auto; right: 16px; }
+    .book-modal-close:hover { background: var(--green-pale); }
+    .book-field { margin-bottom: 16px; }
+    .book-field label { display: block; font-size: 0.78rem; color: var(--text-light); margin-bottom: 5px; letter-spacing: 0.04em; }
+    .book-field input,
+    .book-field select,
+    .book-field textarea {
+      width: 100%; padding: 10px 14px; border: 1.5px solid #ddd4c4;
+      border-radius: 10px; background: var(--bg); color: var(--text);
+      font-family: inherit; font-size: 0.92rem; outline: none; transition: border-color 0.2s;
+    }
+    .book-field input:focus, .book-field select:focus, .book-field textarea:focus { border-color: var(--green-light); }
+    .book-field textarea { height: 80px; resize: none; }
+    .book-modal-save {
+      width: 100%; padding: 12px; background: var(--green); color: var(--white);
+      border: none; border-radius: 10px; font-family: inherit; font-size: 0.95rem;
+      cursor: pointer; transition: background 0.2s; margin-top: 4px;
+    }
+    .book-modal-save:hover { background: var(--green-light); }
+
+    .res-card.user-book { border-color: rgba(61,90,62,0.2); position: relative; }
+    .delete-book-btn {
+      position: absolute; top: 10px; left: 10px;
+      background: #fff0f0; border: none; border-radius: 6px;
+      color: #c44; font-size: 0.7rem; padding: 3px 8px;
+      cursor: pointer; opacity: 0; transition: opacity 0.2s;
+    }
+    body.en .delete-book-btn { left: auto; right: 10px; }
+    .res-card.user-book:hover .delete-book-btn { opacity: 1; }
+    .res-topic-badge {
+      font-size: 0.68rem; padding: 3px 10px; border-radius: 20px;
+      background: var(--green-pale); color: var(--green);
+    }
+    .res-card h4 { font-size: 0.95rem; color: var(--text); font-family: 'Playfair Display', serif; }
+    .res-card p { font-size: 0.82rem; color: var(--text-light); line-height: 1.6; flex: 1; }
+    .res-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.8rem; color: var(--green); text-decoration: none;
+      border-bottom: 1px solid var(--green-pale); padding-bottom: 1px;
+      transition: border-color 0.2s; margin-top: 4px; width: fit-content;
+    }
+    .res-link:hover { border-color: var(--green); }
+
+    @media(max-width:768px){
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item.wide { grid-column: span 2; }
+      .music-fab { bottom: 18px; left: 14px; }
+      body.en .music-fab { left: auto; right: 14px; }
+      .nl-card { padding: 40px 22px 30px; }
+      .cd-units { gap: 4px; }
+      .cd-unit { min-width: 44px; }
+      .beginners-wrap { grid-template-columns: 1fr; }
+      .beginners-right-card { position: static; }
+    }
+
+    /* LANGUAGE HELPERS */
+    .he-text { display: block; }
+    .en-text { display: none; }
+    body.en .he-text { display: none; }
+    body.en .en-text { display: block; }
+    .he-inline { display: inline; }
+    .en-inline { display: none; }
+    body.en .he-inline { display: none; }
+    body.en .en-inline { display: inline; }
+  </style>
+</head>
+<body>
+
+<!-- ADD BOOK MODAL -->
+<div id="book-modal-overlay" onclick="bookOverlayClick(event)">
+  <div class="book-modal">
+    <button class="book-modal-close" onclick="closeBookModal()">&#10005;</button>
+    <h3>
+      <span class="he-inline">&#128218; הוסיפי ספר מומלץ</span>
+      <span class="en-inline">&#128218; Add a Recommended Book</span>
+    </h3>
+    <div class="book-field">
+      <label><span class="he-inline">שם הספר</span><span class="en-inline">Book Title</span></label>
+      <input type="text" id="b-title" placeholder="שם הספר..." />
+    </div>
+    <div class="book-field">
+      <label><span class="he-inline">מחבר/ת</span><span class="en-inline">Author</span></label>
+      <input type="text" id="b-author" placeholder="שם המחבר..." />
+    </div>
+    <div class="book-field">
+      <label><span class="he-inline">נושא</span><span class="en-inline">Topic</span></label>
+      <select id="b-topic">
+        <option value="רוחניות|Spirituality">רוחניות / Spirituality</option>
+        <option value="יוגה|Yoga">יוגה / Yoga</option>
+        <option value="מדיטציה|Meditation">מדיטציה / Meditation</option>
+        <option value="צ׳אקרות|Chakras">צ׳אקרות / Chakras</option>
+        <option value="ריפוי|Healing">ריפוי / Healing</option>
+        <option value="אחר|Other">אחר / Other</option>
+      </select>
+    </div>
+    <div class="book-field">
+      <label><span class="he-inline">תיאור קצר</span><span class="en-inline">Short Description</span></label>
+      <textarea id="b-desc" placeholder="למה את ממליצה על הספר הזה?"></textarea>
+    </div>
+    <button class="book-modal-save" onclick="saveBook()">
+      <span class="he-inline">&#10003; הוסיפי לרשימה</span>
+      <span class="en-inline">&#10003; Add to List</span>
+    </button>
+  </div>
+</div>
+
+<!-- ARTICLE READER MODAL -->
+<div id="article-reader-overlay" onclick="readerOverlayClick(event)">
+  <div class="article-reader">
+    <button class="article-reader-close" onclick="closeArticleReader()">&#10005;</button>
+    <span class="article-reader-tag" id="ar-tag"></span>
+    <h2 id="ar-title"></h2>
+    <div class="article-reader-meta" id="ar-meta"></div>
+    <div class="article-reader-body" id="ar-body"></div>
+  </div>
+</div>
+
+<!-- ARTICLE WRITER MODAL -->
+<div id="article-write-overlay" onclick="writeOverlayClick(event)">
+  <div class="article-write-modal">
+    <button class="article-write-close" onclick="closeWriteModal()">&#10005;</button>
+    <h3>
+      <span class="he-inline">&#9997; כתבי מאמר חדש</span>
+      <span class="en-inline">&#9997; Write a New Article</span>
+    </h3>
+    <div class="article-field">
+      <label><span class="he-inline">כותרת המאמר</span><span class="en-inline">Article Title</span></label>
+      <input id="aw-title" type="text" placeholder="כותרת המאמר..." />
+    </div>
+    <div class="article-field">
+      <label><span class="he-inline">קטגוריה</span><span class="en-inline">Category</span></label>
+      <select id="aw-cat">
+        <option value="yoga">יוגה / Yoga</option>
+        <option value="spirituality">רוחניות / Spirituality</option>
+        <option value="meditation">מדיטציה / Meditation</option>
+        <option value="chakras">צ׳אקרות / Chakras</option>
+        <option value="healing">ריפוי / Healing</option>
+        <option value="other">אחר / Other</option>
+      </select>
+    </div>
+    <div class="article-field">
+      <label><span class="he-inline">תוכן המאמר</span><span class="en-inline">Article Content</span></label>
+      <textarea id="aw-body" placeholder="כתבי כאן את המאמר שלך...&#10;&#10;ניתן להשתמש בשורות ריקות להפרדת פסקאות."></textarea>
+    </div>
+    <button class="article-write-save" onclick="saveArticle()">
+      <span class="he-inline">&#10003; פרסמי מאמר</span>
+      <span class="en-inline">&#10003; Publish Article</span>
+    </button>
+  </div>
+</div>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="loading-logo-txt">Beautiful <span>Soul</span></div>
+  <div class="loading-dots"><div class="ld"></div><div class="ld"></div><div class="ld"></div></div>
+</div>
+
+<!-- MUSIC BUTTON -->
+<button class="music-fab" id="music-fab" onclick="toggleMusic()" title="">&#127925;</button>
+<div class="music-tip" id="music-tip">
+  <span class="he-inline">מוזיקת מדיטציה</span><span class="en-inline">Meditation Music</span>
+</div>
+
+<!-- NEWSLETTER POPUP -->
+<div id="nl-overlay" onclick="nlOverlayClick(event)">
+  <div class="nl-card">
+    <button class="nl-close-btn" onclick="closeNl()">&#10005;</button>
+    <span class="nl-icon">&#127800;</span>
+    <div class="nl-title">
+      <span class="he-text">קבלו מדיטציה מודרכת חינם</span>
+      <span class="en-text">Get a Free Guided Meditation</span>
+    </div>
+    <p class="nl-sub">
+      <span class="he-text">הצטרפו לניוזלטר ותקבלו מדיטציה מודרכת של 20 דקות ישירות למייל &#8212; לגמרי חינם</span>
+      <span class="en-text">Join the newsletter and receive a 20-minute guided meditation directly to your inbox &#8212; completely free</span>
+    </p>
+    <div class="nl-offer">
+      <span class="he-inline">&#127807; מתנה: מדיטציית ביסוס של 20 דקות</span>
+      <span class="en-inline">&#127807; Gift: 20-min Grounding Meditation</span>
+    </div>
+    <input class="nl-email" type="email" placeholder="your@email.com" id="nl-email" />
+    <button class="nl-submit" onclick="submitNl()">
+      <span class="he-inline">&#128140; שלחו לי את המדיטציה</span>
+      <span class="en-inline">&#128140; Send Me the Meditation</span>
+    </button>
+    <span class="nl-skip" onclick="closeNl()">
+      <span class="he-inline">אולי בפעם אחרת</span><span class="en-inline">Maybe later</span>
+    </span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header id="main-header">
+  <a href="#home" class="logo">
+    <span class="he-inline">Beautiful <span>Soul</span></span>
+    <span class="en-inline">Beautiful <span>Soul</span></span>
+  </a>
+  <nav>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="#about" onclick="closeMenu()"><span class="he-inline">אודות</span><span class="en-inline">About</span></a></li>
+      <li><a href="#services" onclick="closeMenu()"><span class="he-inline">שירותים</span><span class="en-inline">Services</span></a></li>
+      <li><a href="#beginners" onclick="closeMenu()"><span class="he-inline">למתחילים</span><span class="en-inline">Beginners</span></a></li>
+      <li><a href="#chakras" onclick="closeMenu()"><span class="he-inline">צ׳אקרות</span><span class="en-inline">Chakras</span></a></li>
+      <li><a href="#resources" onclick="closeMenu()"><span class="he-inline">קישורים</span><span class="en-inline">Resources</span></a></li>
+      <li><a href="#meditations" onclick="closeMenu()"><span class="he-inline">מדיטציות</span><span class="en-inline">Meditations</span></a></li>
+      <li><a href="#booking" onclick="closeMenu()"><span class="he-inline">זימון תור</span><span class="en-inline">Book Now</span></a></li>
+      <li><a href="#tools" onclick="closeMenu()"><span class="he-inline">כלים</span><span class="en-inline">Tools</span></a></li>
+      <li><a href="#blog" onclick="closeMenu()"><span class="he-inline">בלוג</span><span class="en-inline">Blog</span></a></li>
+      <li><a href="#contact" onclick="closeMenu()"><span class="he-inline">צור קשר</span><span class="en-inline">Contact</span></a></li>
+    </ul>
+    <button class="lang-btn" id="lang-btn" onclick="toggleLang()">EN</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="תפריט">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="home">
+  <div class="leaf">&#127807;</div>
+  <div class="leaf">&#127811;</div>
+  <div class="leaf">&#9752;</div>
+  <div class="hero-content">
+    <p class="hero-badge">
+      <span class="he-inline">&#10022; יוגה &middot; רוחניות &middot; צ׳אקרות &middot; מדיטציות &middot; ריפוי &#10022;</span>
+      <span class="en-inline">&#10022; Yoga &middot; Spirituality &middot; Chakras &middot; Meditations &middot; Healing &#10022;</span>
+    </p>
+    <h1 class="hero-title">
+      <span class="he-text">גלה את <em>שלוות</em><br/>הנשמה שלך</span>
+      <span class="en-text">Discover Your<br/><em>Soul's Peace</em></span>
+    </h1>
+    <p class="hero-sub">
+      <span class="he-text">מסע מעמיק לריפוי הגוף, הנפש והרוח &mdash; דרך יוגה, מדיטציה, איזון צ׳אקרות וחיבור לאנרגיה האלוהית שבך</span>
+      <span class="en-text">A deep journey of healing body, mind &amp; spirit &mdash; through yoga, meditation, chakra balancing, and connecting to the divine energy within you</span>
+    </p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary">
+        <span class="he-inline">קביעת תור &rarr;</span>
+        <span class="en-inline">Book a Session &rarr;</span>
+      </a>
+      <a href="#services" class="btn-outline">
+        <span class="he-inline">גלה עוד</span>
+        <span class="en-inline">Explore More</span>
+      </a>
+    </div>
+    <!-- COUNTDOWN TO NEXT WORKSHOP -->
+    <div class="countdown-banner">
+      <span class="cd-top"><span class="he-inline">&#128197; הסדנה הקרובה</span><span class="en-inline">&#128197; Next Workshop</span></span>
+      <span class="cd-event-name">
+        <span class="he-inline">ריטריט ריפוי ורוחניות &ndash; 15 ביולי 2026</span>
+        <span class="en-inline">Healing &amp; Spirituality Retreat &ndash; July 15, 2026</span>
+      </span>
+      <div class="cd-units">
+        <div class="cd-unit"><span class="cd-num" id="cd-d">--</span><span class="cd-lbl"><span class="he-inline">ימים</span><span class="en-inline">Days</span></span></div>
+        <span class="cd-sep">:</span>
+        <div class="cd-unit"><span class="cd-num" id="cd-h">--</span><span class="cd-lbl"><span class="he-inline">שעות</span><span class="en-inline">Hrs</span></span></div>
+        <span class="cd-sep">:</span>
+        <div class="cd-unit"><span class="cd-num" id="cd-m">--</span><span class="cd-lbl"><span class="he-inline">דקות</span><span class="en-inline">Min</span></span></div>
+        <span class="cd-sep">:</span>
+        <div class="cd-unit"><span class="cd-num" id="cd-s">--</span><span class="cd-lbl"><span class="he-inline">שניות</span><span class="en-inline">Sec</span></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span class="he-inline">גלול</span><span class="en-inline">Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid fade-in">
+      <div class="about-img-wrap">
+        <!-- להוסיף כאן תמונה: <img src="your-photo.jpg" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:40% 60% 60% 40% / 40% 40% 60% 60%;"> -->
+        <div class="about-img-placeholder"></div>
+      </div>
+      <div class="about-text">
+        <span class="section-label"><span class="he-inline">אודות</span><span class="en-inline">About</span></span>
+        <h2 class="section-title">
+          <span class="he-text">הדרך שלי אל הריפוי</span>
+          <span class="en-text">My Path to Healing</span>
+        </h2>
+        <div class="section-divider"></div>
+        <!-- ✏️ שני את הטקסט הבא לסיפור האישי שלך -->
+        <p class="he-text">שמי [השם שלך], ומאז גיל צעיר חשתי קריאה עמוקה לעולם הרוחניות. לאחר שנות עשייה, תרגול ולימוד, אני מלווה אנשים במסע הייחודי שלהם אל עצמם.</p>
+        <p class="en-text">My name is [Your Name], and from a young age I felt a deep calling to the spiritual world. After years of practice and study, I guide people on their unique journey back to themselves.</p>
+        <p class="he-text">אני מאמינה שכל אדם נושא בתוכו את כל הכלים הדרושים לריפוי &mdash; ותפקידי הוא לעזור לך לגלות אותם.</p>
+        <p class="en-text">I believe every person carries within them all the tools needed for healing &mdash; and my role is to help you discover them.</p>
+        <div class="values-list">
+          <span><span class="he-inline">יוגה קונדליני</span><span class="en-inline">Kundalini Yoga</span></span>
+          <span><span class="he-inline">ריפוי צ׳אקרות</span><span class="en-inline">Chakra Healing</span></span>
+          <span><span class="he-inline">מדיטציה מודרכת</span><span class="en-inline">Guided Meditation</span></span>
+          <span><span class="he-inline">עבודת נשמה</span><span class="en-inline">Soul Work</span></span>
+          <span><span class="he-inline">אנרגיה ורייקי</span><span class="en-inline">Reiki &amp; Energy</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="fade-in">
+      <span class="section-label"><span class="he-inline">מה אני מציעה</span><span class="en-inline">What I Offer</span></span>
+      <h2 class="section-title"><span class="he-text">השירותים שלי</span><span class="en-text">My Services</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <span class="service-icon">&#129368;&#8205;&#9792;&#65039;</span>
+        <h3><span class="he-inline">שיעורי יוגה</span><span class="en-inline">Yoga Classes</span></h3>
+        <p class="he-text">שיעורים אישיים וקבוצתיים בסגנונות שונים &mdash; האטה, קונדליני, ין יוגה ועוד. מתאים לכל הרמות.</p>
+        <p class="en-text">Personal and group classes in various styles &mdash; Hatha, Kundalini, Yin Yoga and more. Suitable for all levels.</p>
+        <span class="service-price">&#8362;180 / session</span>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">&#128256;</span>
+        <h3><span class="he-inline">איזון צ׳אקרות</span><span class="en-inline">Chakra Balancing</span></h3>
+        <p class="he-text">טיפול מעמיק לאיזון מרכזי האנרגיה בגוף, שחרור חסימות ופתיחת זרימה חופשית של חיות ובריאות.</p>
+        <p class="en-text">Deep treatment to balance the body's energy centers, release blockages, and open a free flow of vitality and health.</p>
+        <span class="service-price">&#8362;250 / session</span>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">&#127774;</span>
+        <h3><span class="he-inline">מדיטציה מודרכת</span><span class="en-inline">Guided Meditation</span></h3>
+        <p class="he-text">מסעות מדיטטיביים מודרכים &mdash; לשקט פנימי, ביסוס עצמי, ועבודה עם הילד הפנימי והנשמה העמוקה.</p>
+        <p class="en-text">Guided meditative journeys &mdash; for inner peace, self-grounding, and working with the inner child and deep soul.</p>
+        <span class="service-price">&#8362;150 / session</span>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">&#10024;</span>
+        <h3><span class="he-inline">ריפוי רייקי</span><span class="en-inline">Reiki Healing</span></h3>
+        <p class="he-text">העברת אנרגיה ריפויית דרך הידיים לאיזון הגוף והנפש, הפחתת מתח וחרדה וחיזוק מערכת החיסון האנרגטית.</p>
+        <p class="en-text">Transfer of healing energy through hands to balance body and mind, reduce stress and anxiety, and strengthen the energetic immune system.</p>
+        <span class="service-price">&#8362;220 / session</span>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">&#128302;</span>
+        <h3><span class="he-inline">ייעוץ רוחני</span><span class="en-inline">Spiritual Counseling</span></h3>
+        <p class="he-text">שיחות עומק לחיבור לחוכמה הפנימית שלך, הבנת דפוסי חיים, ופיתוח כלים מעשיים לצמיחה רוחנית.</p>
+        <p class="en-text">Deep conversations to connect with your inner wisdom, understand life patterns, and develop practical tools for spiritual growth.</p>
+        <span class="service-price">&#8362;200 / session</span>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">&#127800;</span>
+        <h3><span class="he-inline">סדנאות קבוצתיות</span><span class="en-inline">Group Workshops</span></h3>
+        <p class="he-text">ריטריטים, סדנאות עמוקות וחוויות קבוצתיות לריפוי, צמיחה ועבודה משותפת &mdash; בטבע ובסטודיו.</p>
+        <p class="en-text">Retreats, deep workshops, and group experiences for healing, growth, and collaborative work &mdash; in nature and in the studio.</p>
+        <span class="service-price">&#8362;120 / person</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEGINNERS -->
+<section id="beginners">
+  <div class="section-inner">
+    <div class="fade-in">
+      <span class="section-label"><span class="he-inline">מתחילים בעולם הזה</span><span class="en-inline">New to This World</span></span>
+      <h2 class="section-title"><span class="he-text">3 מסלולים למי שמתחיל</span><span class="en-text">3 Paths for Beginners</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="beginners-wrap fade-in">
+
+      <!-- LEFT: 3 STRIPS -->
+      <div class="beginners-strips">
+
+        <div class="beginner-strip active" onclick="toggleStrip(this)">
+          <span class="strip-num">01</span>
+          <div class="strip-body">
+            <span class="strip-icon">&#129368;&#8205;&#9792;&#65039;</span>
+            <h3><span class="he-inline">יוגה למתחילים לחלוטין</span><span class="en-inline">Yoga for Absolute Beginners</span></h3>
+            <p class="he-text">אין צורך בגמישות, בניסיון או בציוד מיוחד. יוגה היא מסע, לא תחרות.</p>
+            <p class="en-text">No flexibility, experience, or special equipment needed. Yoga is a journey, not a competition.</p>
+            <div class="strip-steps">
+              <ol>
+                <li><span class="he-inline">התחיל עם 10 דקות ביום &mdash; לא צריך יותר מזה בהתחלה</span><span class="en-inline">Start with 10 minutes a day &mdash; no more than that at first</span></li>
+                <li><span class="he-inline">למד תנוחת הילד (Balasana) &mdash; עמדת המנוחה הבסיסית ביותר</span><span class="en-inline">Learn Child's Pose (Balasana) &mdash; the most basic resting posture</span></li>
+                <li><span class="he-inline">תרגל נשימה מודעת בכל יום, גם ללא תנועה</span><span class="en-inline">Practice conscious breathing daily, even without movement</span></li>
+                <li><span class="he-inline">בוא לשיעור ראשון בחצי מחיר &mdash; קבלי הדרכה אישית</span><span class="en-inline">Come for a first session at half price &mdash; get personal guidance</span></li>
+              </ol>
+              <a href="#booking" class="strip-cta"><span class="he-inline">קביעת שיעור ראשון &rarr;</span><span class="en-inline">Book First Class &rarr;</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="beginner-strip" onclick="toggleStrip(this)">
+          <span class="strip-num">02</span>
+          <div class="strip-body">
+            <span class="strip-icon">&#127774;</span>
+            <h3><span class="he-inline">מדיטציה &mdash; הצעד הראשון</span><span class="en-inline">Meditation &mdash; The First Step</span></h3>
+            <p class="he-text">לא צריך "לרוקן את הראש". מדיטציה היא תרגול של מודעות, לא של שקט מוחלט.</p>
+            <p class="en-text">You don't need to "empty your mind." Meditation is a practice of awareness, not absolute silence.</p>
+            <div class="strip-steps">
+              <ol>
+                <li><span class="he-inline">מצא מקום שקט, שב נוח, עצום עיניים &mdash; 5 דקות מספיקות</span><span class="en-inline">Find a quiet spot, sit comfortably, close your eyes &mdash; 5 minutes is enough</span></li>
+                <li><span class="he-inline">שים לב לנשימה שלך: שאיפה, נשיפה &mdash; זה כל מה שצריך</span><span class="en-inline">Notice your breath: inhale, exhale &mdash; that's all that's needed</span></li>
+                <li><span class="he-inline">כשהמחשבות מגיעות (והן יגיעו) &mdash; פשוט חזור לנשימה, ללא שיפוט</span><span class="en-inline">When thoughts come (and they will) &mdash; simply return to the breath, without judgment</span></li>
+                <li><span class="he-inline">נסה את כלי הנשימה המודרכת שלנו למעלה בעמוד</span><span class="en-inline">Try our guided breathing tool above on the page</span></li>
+              </ol>
+              <a href="#tools" class="strip-cta"><span class="he-inline">לנסות מדיטציה מיידית &rarr;</span><span class="en-inline">Try Instant Meditation &rarr;</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="beginner-strip" onclick="toggleStrip(this)">
+          <span class="strip-num">03</span>
+          <div class="strip-body">
+            <span class="strip-icon">&#10024;</span>
+            <h3><span class="he-inline">רוחניות וצ׳אקרות &mdash; מאיפה מתחילים?</span><span class="en-inline">Spirituality &amp; Chakras &mdash; Where to Begin?</span></h3>
+            <p class="he-text">הרוחניות לא שייכת לאף דת. היא שפה של חיבור פנימי שכל אחד יכול לדבר.</p>
+            <p class="en-text">Spirituality belongs to no religion. It's a language of inner connection that anyone can speak.</p>
+            <div class="strip-steps">
+              <ol>
+                <li><span class="he-inline">התחל בסקרנות &mdash; שאל שאלות, קרא, תיגע בנושא בלי ציפיות</span><span class="en-inline">Start with curiosity &mdash; ask questions, read, touch the subject without expectations</span></li>
+                <li><span class="he-inline">עשה את בוחן הצ׳אקרות שלנו &mdash; לדעת מאיפה להתחיל בגוף שלך</span><span class="en-inline">Take our chakra quiz &mdash; discover where to begin in your own body</span></li>
+                <li><span class="he-inline">בחר נושא אחד שמהדהד: אנרגיה, נשמה, ריפוי &mdash; ולמד אותו לעומק</span><span class="en-inline">Choose one topic that resonates: energy, soul, healing &mdash; and dive deep</span></li>
+                <li><span class="he-inline">בוא לשיחת ייעוץ ראשונה &mdash; נמפה את המסע יחד</span><span class="en-inline">Come for a first counseling session &mdash; we'll map the journey together</span></li>
+              </ol>
+              <a href="#chakras" class="strip-cta"><span class="he-inline">לעולם הצ׳אקרות &rarr;</span><span class="en-inline">Explore Chakras &rarr;</span></a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /strips -->
+
+      <!-- RIGHT: QUICK TIPS CARD -->
+      <div class="beginners-right">
+        <div class="beginners-right-card">
+          <h3><span class="he-inline">&#127775; 5 דברים שכדאי לדעת</span><span class="en-inline">&#127775; 5 Things Good to Know</span></h3>
+          <p class="he-text">לפני שמתחילים &mdash; כמה אמיתות פשוטות שיעזרו לך לצאת לדרך בביטחון:</p>
+          <p class="en-text">Before you begin &mdash; a few simple truths that will help you start with confidence:</p>
+          <div class="quick-tips">
+            <div class="quick-tip">
+              <span class="qt-icon">&#127807;</span>
+              <span class="qt-text"><span class="he-inline">אין "לעשות נכון" &mdash; כל מסע הוא ייחודי ואישי</span><span class="en-inline">There's no "doing it right" &mdash; every journey is unique and personal</span></span>
+            </div>
+            <div class="quick-tip">
+              <span class="qt-icon">&#128336;</span>
+              <span class="qt-text"><span class="he-inline">שינוי אמיתי מגיע עם עקביות &mdash; גם 5 דקות ביום מספיקות</span><span class="en-inline">Real change comes with consistency &mdash; even 5 minutes a day is enough</span></span>
+            </div>
+            <div class="quick-tip">
+              <span class="qt-icon">&#129505;</span>
+              <span class="qt-text"><span class="he-inline">הגוף יודע &mdash; תקשב לו. אם משהו לא מרגיש טוב, עצור</span><span class="en-inline">The body knows &mdash; listen to it. If something doesn't feel right, stop</span></span>
+            </div>
+            <div class="quick-tip">
+              <span class="qt-icon">&#128256;</span>
+              <span class="qt-text"><span class="he-inline">הצ׳אקרות הן כלי להבנה עצמית, לא דוגמה נוקשה</span><span class="en-inline">Chakras are a tool for self-understanding, not a rigid dogma</span></span>
+            </div>
+            <div class="quick-tip">
+              <span class="qt-icon">&#128149;</span>
+              <span class="qt-text"><span class="he-inline">אתה לא לבד &mdash; אני כאן לשאלות, ספקות וגם לצחוק</span><span class="en-inline">You're not alone &mdash; I'm here for questions, doubts, and laughter too</span></span>
+            </div>
+          </div>
+          <a href="#booking" class="btn-primary" style="display:inline-block;font-size:0.88rem;padding:12px 28px;">
+            <span class="he-inline">מוכן להתחיל? &rarr;</span><span class="en-inline">Ready to Begin? &rarr;</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CHAKRAS -->
+<section id="chakras">
+  <div class="section-inner">
+    <div class="fade-in">
+      <span class="section-label"><span class="he-inline">מרכזי האנרגיה</span><span class="en-inline">Energy Centers</span></span>
+      <h2 class="section-title"><span class="he-text">שבע הצ׳אקרות</span><span class="en-text">The Seven Chakras</span></h2>
+      <div class="section-divider"></div>
+      <p class="chakras-intro">
+        <span class="he-text">הצ׳אקרות הן מרכזי אנרגיה בגוף האנרגטי שלנו. כל צ׳אקרה מתייחסת לאזורים שונים בגוף, ברגשות ובחיים &mdash; ואיזונן מביא בריאות ורווחה כוללת.</span>
+        <span class="en-text">Chakras are energy centers in our energetic body. Each chakra relates to different areas of the body, emotions, and life &mdash; and balancing them brings overall health and wellbeing.</span>
+      </p>
+    </div>
+    <div class="chakras-grid fade-in">
+      <div class="chakra-item c1">
+        <div class="chakra-circle">&#128308;</div>
+        <h4><span class="he-inline">מולדהרה</span><span class="en-inline">Muladhara</span></h4>
+        <p><span class="he-inline">שורש &middot; ביסוס</span><span class="en-inline">Root &middot; Grounding</span></p>
+      </div>
+      <div class="chakra-item c2">
+        <div class="chakra-circle">&#128992;</div>
+        <h4><span class="he-inline">סוודהיסטהנה</span><span class="en-inline">Svadhisthana</span></h4>
+        <p><span class="he-inline">יצירה &middot; רגש</span><span class="en-inline">Creation &middot; Emotion</span></p>
+      </div>
+      <div class="chakra-item c3">
+        <div class="chakra-circle">&#128993;</div>
+        <h4><span class="he-inline">מניפורה</span><span class="en-inline">Manipura</span></h4>
+        <p><span class="he-inline">כוח &middot; ביטחון</span><span class="en-inline">Power &middot; Confidence</span></p>
+      </div>
+      <div class="chakra-item c4">
+        <div class="chakra-circle">&#128994;</div>
+        <h4><span class="he-inline">אנהאטה</span><span class="en-inline">Anahata</span></h4>
+        <p><span class="he-inline">לב &middot; אהבה</span><span class="en-inline">Heart &middot; Love</span></p>
+      </div>
+      <div class="chakra-item c5">
+        <div class="chakra-circle">&#128309;</div>
+        <h4><span class="he-inline">וישודהה</span><span class="en-inline">Vishuddha</span></h4>
+        <p><span class="he-inline">גרון &middot; ביטוי</span><span class="en-inline">Throat &middot; Expression</span></p>
+      </div>
+      <div class="chakra-item c6">
+        <div class="chakra-circle">&#128995;</div>
+        <h4><span class="he-inline">אג׳נה</span><span class="en-inline">Ajna</span></h4>
+        <p><span class="he-inline">עין שלישית</span><span class="en-inline">Third Eye</span></p>
+      </div>
+      <div class="chakra-item c7">
+        <div class="chakra-circle">&#128996;</div>
+        <h4><span class="he-inline">סהסרארה</span><span class="en-inline">Sahasrara</span></h4>
+        <p><span class="he-inline">כתר &middot; חיבור לאין-סוף</span><span class="en-inline">Crown &middot; Divine</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDITATIONS -->
+<section id="meditations">
+  <div class="section-inner">
+    <div class="fade-in">
+      <span class="section-label"><span class="he-inline">תרגול פנימי</span><span class="en-inline">Inner Practice</span></span>
+      <h2 class="section-title"><span class="he-text">מדיטציות וכלים</span><span class="en-text">Meditations &amp; Tools</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="med-grid fade-in">
+      <div class="med-list">
+        <div class="med-item">
+          <span class="med-icon">&#127749;</span>
+          <div>
+            <h4><span class="he-inline">מדיטציית בוקר</span><span class="en-inline">Morning Meditation</span></h4>
+            <p class="he-text">התחלת יום עם כוונה &mdash; נשימה, מודעות ואיחוד עם אנרגיית הבוקר.</p>
+            <p class="en-text">Starting the day with intention &mdash; breath, awareness, and union with morning energy.</p>
+          </div>
+        </div>
+        <div class="med-item">
+          <span class="med-icon">&#127754;</span>
+          <div>
+            <h4><span class="he-inline">מדיטציית אוקיינוס</span><span class="en-inline">Ocean Meditation</span></h4>
+            <p class="he-text">ניקוי רגשי עמוק בעזרת ויזואליזציה של גלי הים &mdash; שחרור ורענון.</p>
+            <p class="en-text">Deep emotional cleansing with ocean wave visualization &mdash; release and renewal.</p>
+          </div>
+        </div>
+        <div class="med-item">
+          <span class="med-icon">&#127769;</span>
+          <div>
+            <h4><span class="he-inline">מדיטציית ירח</span><span class="en-inline">Moon Meditation</span></h4>
+            <p class="he-text">עבודה עם אנרגיית הירח לשחרור מה שכבר לא משרת אותך וכניסה לשינה עמוקה.</p>
+            <p class="en-text">Working with moon energy to release what no longer serves you and enter deep sleep.</p>
+          </div>
+        </div>
+        <div class="med-item">
+          <span class="med-icon">&#127795;</span>
+          <div>
+            <h4><span class="he-inline">מדיטציית ביסוס</span><span class="en-inline">Grounding Meditation</span></h4>
+            <p class="he-text">חיבור לאדמה ולגוף &mdash; להרגיש נוכח, בטוח ומחובר לרגע הזה.</p>
+            <p class="en-text">Connecting to the earth and body &mdash; feeling present, safe, and grounded in this moment.</p>
+          </div>
+        </div>
+      </div>
+      <div class="med-visual">
+        <span class="big-icon">&#129368;&#8205;&#9792;&#65039;</span>
+        <p class="he-text">&#8220;השקט אינו היעדר רעש &mdash; הוא נוכחות מלאה ברגע הזה&#8221;</p>
+        <p class="en-text">&#8220;Silence is not the absence of noise &mdash; it is full presence in this moment&#8221;</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS: BREATHING / TIMER / CHAKRA QUIZ -->
+<section id="tools">
+  <div class="section-inner">
+    <div class="fade-in">
+      <span class="section-label"><span class="he-inline">תרגול עכשיו</span><span class="en-inline">Practice Now</span></span>
+      <h2 class="section-title"><span class="he-text">כלים אינטראקטיביים</span><span class="en-text">Interactive Tools</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tools-tabs fade-in">
+      <button class="tab-btn active" onclick="switchTab(this,'breathing')">
+        <span class="he-inline">&#127769; נשימה מודרכת</span><span class="en-inline">&#127769; Breathing</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab(this,'timer')">
+        <span class="he-inline">&#9200; טיימר מדיטציה</span><span class="en-inline">&#9200; Meditation Timer</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab(this,'quiz')">
+        <span class="he-inline">&#128302; בוחן צ׳אקרות</span><span class="en-inline">&#128302; Chakra Quiz</span>
+      </button>
+    </div>
+
+    <!-- PANEL: BREATHING -->
+    <div class="tool-panel active" id="panel-breathing">
+      <div class="breath-wrap">
+        <div class="breath-rings">
+          <div class="breath-ring-outer"></div>
+          <div class="breath-ring-mid"></div>
+          <div class="breath-circle" id="breath-circle">
+            <span class="breath-phase-lbl" id="breath-phase-lbl"><span class="he-inline">מוכן</span><span class="en-inline">Ready</span></span>
+            <span class="breath-count-num" id="breath-count-num">4</span>
+          </div>
+        </div>
+        <div class="breath-pattern-row">
+          <div class="bpr-item cur" id="bpr-0">
+            <span class="bpr-lbl"><span class="he-inline">שאפי</span><span class="en-inline">Inhale</span></span>
+            <span class="bpr-num">4s</span>
+          </div>
+          <div class="bpr-item" id="bpr-1">
+            <span class="bpr-lbl"><span class="he-inline">החזיקי</span><span class="en-inline">Hold</span></span>
+            <span class="bpr-num">4s</span>
+          </div>
+          <div class="bpr-item" id="bpr-2">
+            <span class="bpr-lbl"><span class="he-inline">נשפי</span><span class="en-inline">Exhale</span></span>
+            <span class="bpr-num">4s</span>
+          </div>
+        </div>
+        <button class="breath-start-btn" id="breath-btn" onclick="toggleBreath()">
+          <span class="he-inline">&#9654; התחל</span><span class="en-inline">&#9654; Start</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PANEL: TIMER -->
+    <div class="tool-panel" id="panel-timer">
+      <div class="timer-wrap">
+        <div class="timer-presets">
+          <button class="timer-preset-btn sel" onclick="setTimer(this,5)">5 <span class="he-inline">דק׳</span><span class="en-inline">min</span></button>
+          <button class="timer-preset-btn" onclick="setTimer(this,10)">10 <span class="he-inline">דק׳</span><span class="en-inline">min</span></button>
+          <button class="timer-preset-btn" onclick="setTimer(this,15)">15 <span class="he-inline">דק׳</span><span class="en-inline">min</span></button>
+          <button class="timer-preset-btn" onclick="setTimer(this,20)">20 <span class="he-inline">דק׳</span><span class="en-inline">min</span></button>
+          <button class="timer-preset-btn" onclick="setTimer(this,30)">30 <span class="he-inline">דק׳</span><span class="en-inline">min</span></button>
+        </div>
+        <div class="timer-ring">
+          <svg viewBox="0 0 210 210" width="210" height="210">
+            <circle class="t-track" cx="105" cy="105" r="92"/>
+            <circle class="t-prog" id="t-prog" cx="105" cy="105" r="92"
+              style="stroke-dasharray:578;stroke-dashoffset:0;"/>
+          </svg>
+          <div class="timer-inner">
+            <div class="timer-digits" id="timer-digits">05:00</div>
+            <div class="timer-sub"><span class="he-inline">מדיטציה</span><span class="en-inline">Meditation</span></div>
+          </div>
+        </div>
+        <div class="timer-btns">
+          <button class="t-btn t-start" id="t-start-btn" onclick="toggleTimer()">
+            <span class="he-inline">&#9654; התחל</span><span class="en-inline">&#9654; Start</span>
+          </button>
+          <button class="t-btn t-reset" onclick="resetTimer()">
+            <span class="he-inline">&#8635; איפוס</span><span class="en-inline">&#8635; Reset</span>
+          </button>
+        </div>
+        <div class="timer-done-msg" id="timer-done-msg">
+          &#127800; <span class="he-inline">המדיטציה הסתיימה בשלום &#128591;</span><span class="en-inline">Meditation complete &#128591;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: CHAKRA QUIZ -->
+    <div class="tool-panel" id="panel-quiz">
+      <div class="quiz-inner">
+        <div id="quiz-form">
+          <!-- Q1 -->
+          <div class="quiz-q">
+            <div class="quiz-q-head"><span class="quiz-dot" style="background:#e05c5c"></span><span class="quiz-q-text he-text">כמה אתה מרגיש ביסוס ויציבות בחיים שלך?</span><span class="quiz-q-text en-text">How grounded and stable do you feel in your life?</span></div>
+            <div class="quiz-options">
+              <label class="quiz-opt-lbl"><input type="radio" name="q0" value="1"/><span class="quiz-opt-inner">1</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q0" value="2"/><span class="quiz-opt-inner">2</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q0" value="3"/><span class="quiz-opt-inner">3</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q0" value="4"/><span class="quiz-opt-inner">4</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q0" value="5"/><span class="quiz-opt-inner">5</span></label>
+            </div>
+          </div>
+          <!-- Q2 -->
+          <div class="quiz-q">
+            <div class="quiz-q-head"><span class="quiz-dot" style="background:#e8843a"></span><span class="quiz-q-text he-text">כמה אתה חש שמחת יצירה, הנאה ואינטימיות?</span><span class="quiz-q-text en-text">How much creative joy, pleasure and intimacy do you experience?</span></div>
+            <div class="quiz-options">
+              <label class="quiz-opt-lbl"><input type="radio" name="q1" value="1"/><span class="quiz-opt-inner">1</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q1" value="2"/><span class="quiz-opt-inner">2</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q1" value="3"/><span class="quiz-opt-inner">3</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q1" value="4"/><span class="quiz-opt-inner">4</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q1" value="5"/><span class="quiz-opt-inner">5</span></label>
+            </div>
+          </div>
+          <!-- Q3 -->
+          <div class="quiz-q">
+            <div class="quiz-q-head"><span class="quiz-dot" style="background:#f0c040"></span><span class="quiz-q-text he-text">כמה אתה מרגיש כוח אישי וביטחון עצמי?</span><span class="quiz-q-text en-text">How strong is your personal power and self-confidence?</span></div>
+            <div class="quiz-options">
+              <label class="quiz-opt-lbl"><input type="radio" name="q2" value="1"/><span class="quiz-opt-inner">1</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q2" value="2"/><span class="quiz-opt-inner">2</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q2" value="3"/><span class="quiz-opt-inner">3</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q2" value="4"/><span class="quiz-opt-inner">4</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q2" value="5"/><span class="quiz-opt-inner">5</span></label>
+            </div>
+          </div>
+          <!-- Q4 -->
+          <div class="quiz-q">
+            <div class="quiz-q-head"><span class="quiz-dot" style="background:#5aaa60"></span><span class="quiz-q-text he-text">כמה קל לך לתת ולקבל אהבה ורחמים?</span><span class="quiz-q-text en-text">How easily can you give and receive love and compassion?</span></div>
+            <div class="quiz-options">
+              <label class="quiz-opt-lbl"><input type="radio" name="q3" value="1"/><span class="quiz-opt-inner">1</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q3" value="2"/><span class="quiz-opt-inner">2</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q3" value="3"/><span class="quiz-opt-inner">3</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q3" value="4"/><span class="quiz-opt-inner">4</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q3" value="5"/><span class="quiz-opt-inner">5</span></label>
+            </div>
+          </div>
+          <!-- Q5 -->
+          <div class="quiz-q">
+            <div class="quiz-q-head"><span class="quiz-dot" style="background:#5098d0"></span><span class="quiz-q-text he-text">כמה אתה מרגיש שאתה מבטא את האמת שלך בחופשיות?</span><span class="quiz-q-text en-text">How freely do you express your authentic truth?</span></div>
+            <div class="quiz-options">
+              <label class="quiz-opt-lbl"><input type="radio" name="q4" value="1"/><span class="quiz-opt-inner">1</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q4" value="2"/><span class="quiz-opt-inner">2</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q4" value="3"/><span class="quiz-opt-inner">3</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q4" value="4"/><span class="quiz-opt-inner">4</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q4" value="5"/><span class="quiz-opt-inner">5</span></label>
+            </div>
+          </div>
+          <!-- Q6 -->
+          <div class="quiz-q">
+            <div class="quiz-q-head"><span class="quiz-dot" style="background:#4a60b0"></span><span class="quiz-q-text he-text">כמה אתה סומך על האינטואיציה והחזון הפנימי שלך?</span><span class="quiz-q-text en-text">How much do you trust your intuition and inner vision?</span></div>
+            <div class="quiz-options">
+              <label class="quiz-opt-lbl"><input type="radio" name="q5" value="1"/><span class="quiz-opt-inner">1</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q5" value="2"/><span class="quiz-opt-inner">2</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q5" value="3"/><span class="quiz-opt-inner">3</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q5" value="4"/><span class="quiz-opt-inner">4</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q5" value="5"/><span class="quiz-opt-inner">5</span></label>
+            </div>
+          </div>
+          <!-- Q7 -->
+          <div class="quiz-q">
+            <div class="quiz-q-head"><span class="quiz-dot" style="background:#9060c0"></span><span class="quiz-q-text he-text">כמה אתה מרגיש חיבור לאנרגיה רוחנית גבוהה יותר?</span><span class="quiz-q-text en-text">How connected do you feel to a higher spiritual energy?</span></div>
+            <div class="quiz-options">
+              <label class="quiz-opt-lbl"><input type="radio" name="q6" value="1"/><span class="quiz-opt-inner">1</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q6" value="2"/><span class="quiz-opt-inner">2</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q6" value="3"/><span class="quiz-opt-inner">3</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q6" value="4"/><span class="quiz-opt-inner">4</span></label>
+              <label class="quiz-opt-lbl"><input type="radio" name="q6" value="5"/><span class="quiz-opt-inner">5</span></label>
+            </div>
+          </div>
+          <button class="quiz-submit-btn" onclick="submitQuiz()">
+            <span class="he-inline">&#128302; גלה איזו צ׳אקרה מבקשת תשומת לב</span>
+            <span class="en-inline">&#128302; Discover which chakra needs attention</span>
+          </button>
+        </div>
+        <!-- RESULT -->
+        <div class="quiz-result-box" id="quiz-result-box">
+          <span class="qr-icon" id="qr-icon"></span>
+          <div class="qr-name" id="qr-name"></div>
+          <p class="qr-desc he-text" id="qr-desc-he"></p>
+          <p class="qr-desc en-text" id="qr-desc-en"></p>
+          <a href="#booking" class="btn-primary" style="display:inline-block;margin-bottom:14px;">
+            <span class="he-inline">קביעת טיפול &#8594;</span><span class="en-inline">Book a Session &#8594;</span>
+          </a><br/>
+          <button class="quiz-retry-btn" onclick="retryQuiz()">
+            <span class="he-inline">&#8635; נסה שוב</span><span class="en-inline">&#8635; Try Again</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="section-inner">
+    <div class="fade-in">
+      <span class="section-label"><span class="he-inline">קביעת תור</span><span class="en-inline">Appointment</span></span>
+      <h2 class="section-title"><span class="he-text">זמנו פגישה</span><span class="en-text">Book a Session</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="booking-wrap fade-in">
+      <div class="booking-info">
+        <h3><span class="he-inline">בואו נתחיל את המסע יחד</span><span class="en-inline">Let's Begin the Journey Together</span></h3>
+        <p class="he-text">כל פגישה היא מרחב בטוח ואוהב שבו ניתן לחקור, לרפא ולצמוח. מלאו את הטופס ואחזור אליכם תוך 24 שעות לאישור ופרטים.</p>
+        <p class="en-text">Every session is a safe and loving space to explore, heal, and grow. Fill in the form and I'll get back to you within 24 hours to confirm details.</p>
+        <div class="booking-features">
+          <div class="booking-feat"><div class="dot"></div><span class="he-inline">פגישות פנים אל פנים או זום</span><span class="en-inline">In-person or Zoom sessions</span></div>
+          <div class="booking-feat"><div class="dot"></div><span class="he-inline">פגישה ראשונה בחצי מחיר</span><span class="en-inline">First session half price</span></div>
+          <div class="booking-feat"><div class="dot"></div><span class="he-inline">ביטול חינם עד 24 שעות מראש</span><span class="en-inline">Free cancellation up to 24h before</span></div>
+          <div class="booking-feat"><div class="dot"></div><span class="he-inline">חבילות מיוחדות לסדרת טיפולים</span><span class="en-inline">Special packages for treatment series</span></div>
+        </div>
+      </div>
+      <div class="booking-form">
+        <form id="booking-form" onsubmit="submitBooking(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label><span class="he-inline">שם פרטי</span><span class="en-inline">First Name</span></label>
+              <input type="text" required placeholder="שם / Name" />
+            </div>
+            <div class="form-group">
+              <label><span class="he-inline">שם משפחה</span><span class="en-inline">Last Name</span></label>
+              <input type="text" required placeholder="משפחה / Last" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label><span class="he-inline">כתובת מייל</span><span class="en-inline">Email Address</span></label>
+            <input type="email" required placeholder="you@email.com" />
+          </div>
+          <div class="form-group">
+            <label><span class="he-inline">טלפון</span><span class="en-inline">Phone</span></label>
+            <input type="tel" placeholder="05X-XXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label><span class="he-inline">סוג הטיפול</span><span class="en-inline">Service Type</span></label>
+            <select required>
+              <option value="" disabled selected>-- <span class="he-inline">בחרו שירות</span><span class="en-inline">Select service</span> --</option>
+              <option>יוגה / Yoga Class</option>
+              <option>איזון צ׳אקרות / Chakra Balancing</option>
+              <option>מדיטציה מודרכת / Guided Meditation</option>
+              <option>ריפוי רייקי / Reiki Healing</option>
+              <option>ייעוץ רוחני / Spiritual Counseling</option>
+              <option>סדנה קבוצתית / Group Workshop</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label><span class="he-inline">תאריך מועדף</span><span class="en-inline">Preferred Date</span></label>
+              <input type="date" />
+            </div>
+            <div class="form-group">
+              <label><span class="he-inline">שעה</span><span class="en-inline">Time</span></label>
+              <select>
+                <option>09:00</option><option>10:00</option><option>11:00</option>
+                <option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label><span class="he-inline">הערות</span><span class="en-inline">Notes</span></label>
+            <textarea placeholder="ספרו לי קצת על עצמכם..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">
+            <span class="he-inline">&#128197; קביעת תור</span><span class="en-inline">&#128197; Book Appointment</span>
+          </button>
+        </form>
+        <div class="form-success" id="form-success">
+          <span class="check">&#127800;</span>
+          <p class="he-text">תודה! קיבלתי את בקשתך ואחזור אליך תוך 24 שעות &#128591;</p>
+          <p class="en-text">Thank you! I've received your request and will be in touch within 24 hours &#128591;</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="fade-in">
+      <span class="section-label"><span class="he-inline">רגעים מהחיים</span><span class="en-inline">Moments from Life</span></span>
+      <h2 class="section-title"><span class="he-text">גלריה</span><span class="en-text">Gallery</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="gallery-grid fade-in">
+      <div class="gallery-item wide">
+        <div class="gallery-thumb g1">&#129368;&#8205;&#9792;&#65039;</div>
+        <div class="gallery-cap"><span class="he-inline">ריטריט יוגה בטבע &#8211; קבוצה</span><span class="en-inline">Nature Yoga Retreat &#8211; Group</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-thumb g2">&#128256;</div>
+        <div class="gallery-cap"><span class="he-inline">טיפול צ׳אקרות</span><span class="en-inline">Chakra Healing</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-thumb g3">&#127774;</div>
+        <div class="gallery-cap"><span class="he-inline">מעגל מדיטציה</span><span class="en-inline">Meditation Circle</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-thumb g4">&#127807;</div>
+        <div class="gallery-cap"><span class="he-inline">סדנה בטבע</span><span class="en-inline">Nature Workshop</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-thumb g5">&#10024;</div>
+        <div class="gallery-cap"><span class="he-inline">ריפוי רייקי</span><span class="en-inline">Reiki Healing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="fade-in">
+      <span class="section-label"><span class="he-inline">מה אומרים</span><span class="en-inline">Testimonials</span></span>
+      <h2 class="section-title"><span class="he-text">חוויות של אנשים</span><span class="en-text">People's Experiences</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="testimonials-grid fade-in">
+      <div class="testi-card">
+        <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="he-text">&#8220;הפגישות עם מיה שינו את חיי. לאחר סדרת טיפולי צ׳אקרות הרגשתי קלות וחופש שלא חוויתי שנים. ממליצה בחום לכולם!&#8221;</p>
+        <p class="en-text">&#8220;Sessions with Maya changed my life. After a series of chakra treatments I felt a lightness and freedom I hadn't experienced in years. Highly recommend to everyone!&#8221;</p>
+        <div class="testi-author">
+          <div class="testi-avatar">&#127800;</div>
+          <div class="testi-name">
+            <strong><span class="he-inline">שירה כ׳</span><span class="en-inline">Shira K.</span></strong>
+            <span><span class="he-inline">תל אביב</span><span class="en-inline">Tel Aviv</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="he-text">&#8220;התחלתי שיעורי יוגה בפעם הראשונה בחיי בגיל 45 &mdash; ומיה עשתה את זה נגיש, חם ונפלא. הגוף שלי השתנה, אבל יותר מזה &mdash; הנשמה שלי.&#8221;</p>
+        <p class="en-text">&#8220;I started yoga classes for the first time in my life at 45 &mdash; and Maya made it accessible, warm, and wonderful. My body changed, but even more so &mdash; my soul.&#8221;</p>
+        <div class="testi-author">
+          <div class="testi-avatar">&#127807;</div>
+          <div class="testi-name">
+            <strong><span class="he-inline">דוד מ׳</span><span class="en-inline">David M.</span></strong>
+            <span><span class="he-inline">ירושלים</span><span class="en-inline">Jerusalem</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="he-text">&#8220;ריטריט יום שלם עם מיה היה אחת החוויות העמוקות בחיי. יצאתי ממנו חדשה, מחוברת ומלאה אהבה לעצמי. תודה מכל הלב.&#8221;</p>
+        <p class="en-text">&#8220;A full-day retreat with Maya was one of the deepest experiences of my life. I left renewed, connected, and full of self-love. Thank you from the bottom of my heart.&#8221;</p>
+        <div class="testi-author">
+          <div class="testi-avatar">&#10024;</div>
+          <div class="testi-name">
+            <strong><span class="he-inline">נועה ג׳</span><span class="en-inline">Noa G.</span></strong>
+            <span><span class="he-inline">חיפה</span><span class="en-inline">Haifa</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources">
+  <div class="section-inner">
+    <div class="fade-in">
+      <span class="section-label"><span class="he-inline">להמשיך ללמוד</span><span class="en-inline">Keep Learning</span></span>
+      <h2 class="section-title"><span class="he-text">קישורים מומלצים</span><span class="en-text">Recommended Resources</span></h2>
+      <div class="section-divider"></div>
+      <p class="resources-intro">
+        <span class="he-text">אספתי עבורכם את המקורות הטובים ביותר שאני ממליצה עליהם &mdash; ערוצי יוטיוב, חשבונות אינסטגרם ואתרים לכל מי שרוצה להעמיק בעולם היוגה, המדיטציה, הצ׳אקרות והרוחניות.</span>
+        <span class="en-text">I've gathered the best sources I personally recommend &mdash; YouTube channels, Instagram accounts, and websites for anyone who wants to go deeper into yoga, meditation, chakras, and spirituality.</span>
+      </p>
+    </div>
+
+    <div class="resources-categories fade-in">
+
+      <!-- YOUTUBE -->
+      <div class="res-category">
+        <h3>
+          <span>&#9654;&#65039; <span class="he-inline">ערוצי יוטיוב</span><span class="en-inline">YouTube Channels</span></span>
+          <span class="res-cat-line"></span>
+        </h3>
+        <div class="res-cards">
+          <div class="res-card">
+            <div class="res-card-top">
+              <span class="res-platform-badge badge-yt">YouTube</span>
+              <span class="res-topic-badge"><span class="he-inline">יוגה</span><span class="en-inline">Yoga</span></span>
+            </div>
+            <h4>Yoga with Adriene</h4>
+            <p><span class="he-text">הערוץ הפופולרי ביותר לתחילת מסע היוגה &mdash; עם מאות שיעורים בחינם לכל הרמות, מלאי חום ואותנטיות.</span><span class="en-text">The most popular channel to begin your yoga journey &mdash; hundreds of free classes for all levels, full of warmth and authenticity.</span></p>
+            <a href="https://www.youtube.com/@yogawithadriene" target="_blank" rel="noopener" class="res-link"><span class="he-inline">לערוץ &#8599;</span><span class="en-inline">Visit Channel &#8599;</span></a>
+          </div>
+          <div class="res-card">
+            <div class="res-card-top">
+              <span class="res-platform-badge badge-yt">YouTube</span>
+              <span class="res-topic-badge"><span class="he-inline">מדיטציה</span><span class="en-inline">Meditation</span></span>
+            </div>
+            <h4>Meditative Mind</h4>
+            <p><span class="he-text">מוזיקת מנטרות, מדיטציות מודרכות ותדרי ריפוי &mdash; מושלם לרקע מדיטטיבי ולתרגול יומי.</span><span class="en-text">Mantra music, guided meditations, and healing frequencies &mdash; perfect for meditative background and daily practice.</span></p>
+            <a href="https://www.youtube.com/@MeditativeMind" target="_blank" rel="noopener" class="res-link"><span class="he-inline">לערוץ &#8599;</span><span class="en-inline">Visit Channel &#8599;</span></a>
+          </div>
+          <div class="res-card">
+            <div class="res-card-top">
+              <span class="res-platform-badge badge-yt">YouTube</span>
+              <span class="res-topic-badge"><span class="he-inline">צ׳אקרות</span><span class="en-inline">Chakras</span></span>
+            </div>
+            <h4>Sadhguru</h4>
+            <p><span class="he-text">חוכמה רוחנית עמוקה, שיחות על יוגה, אנרגיה ומודעות &mdash; מגורו הודי מהמשפיעים בעולם.</span><span class="en-text">Deep spiritual wisdom, talks on yoga, energy, and awareness &mdash; from one of the world's most influential Indian gurus.</span></p>
+            <a href="https://www.youtube.com/@SadhguruJV" target="_blank" rel="noopener" class="res-link"><span class="he-inline">לערוץ &#8599;</span><span class="en-inline">Visit Channel &#8599;</span></a>
+          </div>
+          <div class="res-card">
+            <div class="res-card-top">
+              <span class="res-platform-badge badge-yt">YouTube</span>
+              <span class="res-topic-badge"><span class="he-inline">רוחניות</span><span class="en-inline">Spirituality</span></span>
+            </div>
+            <h4>Eckhart Tolle</h4>
+            <p><span class="he-text">מחבר "הכוח של הרגע הזה" &mdash; שיחות טרנספורמטיביות על נוכחות, מודעות ושלווה פנימית.</span><span class="en-text">Author of "The Power of Now" &mdash; transformative talks on presence, awareness, and inner peace.</span></p>
+            <a href="https://www.youtube.com/@EckhartTolle" target="_blank" rel="noopener" class="res-link"><span class="he-inline">לערוץ &#8599;</span><span class="en-inline">Visit Channel &#8599;</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- INSTAGRAM -->
+      <div class="res-category">
+        <h3>
+          <span>&#128247; <span class="he-inline">אינסטגרם</span><span class="en-inline">Instagram</span></span>
+          <span class="res-cat-line"></span>
+        </h3>
+        <div class="res-cards">
+          <div class="res-card">
+            <div class="res-card-top">
+              <span class="res-platform-badge badge-ig">Instagram</span>
+              <span class="res-topic-badge"><span class="he-inline">יוגה</span><span class="en-inline">Yoga</span></span>
+            </div>
+            <h4>@yoga</h4>
+            <p><span class="he-text">קהילת היוגה הגדולה באינסטגרם &mdash; השראה, תנוחות יפות, טיפים יומיים ותוכן לכל הרמות.</span><span class="en-text">The largest yoga community on Instagram &mdash; inspiration, beautiful poses, daily tips, and content for all levels.</span></p>
+            <a href="https://www.instagram.com/yoga" target="_blank" rel="noopener" class="res-link">@yoga &#8599;</a>
+          </div>
+          <div class="res-card">
+            <div class="res-card-top">
+              <span class="res-platform-badge badge-ig">Instagram</span>
+              <span class="res-topic-badge"><span class="he-inline">רוחניות</span><span class="en-inline">Spirituality</span></span>
+            </div>
+            <h4>@spiritualawakening</h4>
+            <p><span class="he-text">ציטוטים יומיים, מנטרות ותוכן לעורר את ההתעוררות הרוחנית &mdash; חשבון מלהיב לבוקר.</span><span class="en-text">Daily quotes, mantras, and content to ignite spiritual awakening &mdash; an inspiring account to start the morning with.</span></p>
+            <a href="https://www.instagram.com/spiritualawakening" target="_blank" rel="noopener" class="res-link">@spiritualawakening &#8599;</a>
+          </div>
+          <div class="res-card">
+            <div class="res-card-top">
+              <span class="res-platform-badge badge-ig">Instagram</span>
+              <span class="res-topic-badge"><span class="he-inline">מדיטציה</span><span class="en-inline">Meditation</span></span>
+            </div>
+            <h4>@headspace</h4>
+            <p><span class="he-text">מדיטציות קצרות, אינפוגרפיקות מרגיעות וטיפים מבוססי מדע לניהול מתח ומיינדפולנס.</span><span class="en-text">Short meditations, calming infographics, and science-based tips for stress management and mindfulness.</span></p>
+            <a href="https://www.instagram.com/headspace" target="_blank" rel="noopener" class="res-link">@headspace &#8599;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- WEBSITES -->
+      <div class="res-category">
+        <h3>
+          <span>&#127760; <span class="he-inline">אתרים ומאמרים</span><span class="en-inline">Websites &amp; Articles</span></span>
+          <span class="res-cat-line"></span>
+        </h3>
+        <div class="res-cards">
+          <div class="res-card">
+            <div class="res-card-top">
+              <span class="res-platform-badge badge-web">Web</span>
+              <span class="res-topic-badge"><span class="he-inline">יוגה</span><span class="en-inline">Yoga</span></span>
+            </div>
+            <h4>Yoga Journal</h4>
+            <p><span class="he-text">המגזין הוותיק והמקיף ביותר ליוגה &mdash; מדריכי תנוחות, פילוסופיה, תזונה ואורח חיים יוגי.</span><span class="en-text">The oldest and most comprehensive yoga magazine &mdash; pose guides, philosophy, nutrition, and yogic lifestyle.</span></p>
+            <a href="https://www.yogajournal.com" target="_blank" rel="noopener" class="res-link">yogajournal.com &#8599;</a>
+          </div>
+          <div class="res-card">
+            <div class="res-card-top">
+              <span class="res-platform-badge badge-web">Web</span>
+              <span class="res-topic-badge"><span class="he-inline">צ׳אקרות</span><span class="en-inline">Chakras</span></span>
+            </div>
+            <h4>Chopra Center</h4>
+            <p><span class="he-text">מרכז דיפאק צ׳ופרה &mdash; מאמרים מעמיקים על צ׳אקרות, איורוודה, מדיטציה ורוחניות אינטגרטיבית.</span><span class="en-text">Deepak Chopra's center &mdash; in-depth articles on chakras, Ayurveda, meditation, and integrative spirituality.</span></p>
+            <a href="https://chopra.com" target="_blank" rel="noopener" class="res-link">chopra.com &#8599;</a>
+          </div>
+          <div class="res-card">
+            <div class="res-card-top">
+              <span class="res-platform-badge badge-web">Web</span>
+              <span class="res-topic-badge"><span class="he-inline">מדיטציה</span><span class="en-inline">Meditation</span></span>
+            </div>
+            <h4>Insight Timer</h4>
+            <p><span class="he-text">האפליקציה וואתר המדיטציה החינמי הגדולים בעולם &mdash; מאות אלפי מדיטציות מודרכות בחינם לכולם.</span><span class="en-text">The world's largest free meditation app and website &mdash; hundreds of thousands of free guided meditations for everyone.</span></p>
+            <a href="https://insighttimer.com" target="_blank" rel="noopener" class="res-link">insighttimer.com &#8599;</a>
+          </div>
+          <div class="res-card">
+            <div class="res-card-top">
+              <span class="res-platform-badge badge-pod">Podcast</span>
+              <span class="res-topic-badge"><span class="he-inline">רוחניות</span><span class="en-inline">Spirituality</span></span>
+            </div>
+            <h4>On Being &mdash; Krista Tippett</h4>
+            <p><span class="he-text">פודקאסט מפורסם עם שיחות עמוקות על רוחניות, משמעות, ומה זה להיות אנושי &mdash; מחייב האזנה.</span><span class="en-text">Famous podcast with deep conversations about spirituality, meaning, and what it means to be human &mdash; a must-listen.</span></p>
+            <a href="https://onbeing.org" target="_blank" rel="noopener" class="res-link">onbeing.org &#8599;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOKS -->
+      <div class="res-category">
+        <h3>
+          <span>&#128218; <span class="he-inline">ספרים מומלצים</span><span class="en-inline">Recommended Books</span></span>
+          <span class="res-cat-line"></span>
+        </h3>
+        <div class="res-cards">
+
+          <div class="res-card">
+            <div class="res-card-top">
+              <span class="res-platform-badge badge-book">ספר</span>
+              <span class="res-topic-badge"><span class="he-inline">רוחניות</span><span class="en-inline">Spirituality</span></span>
+            </div>
+            <h4><span class="he-inline">הכוח של הרגע הזה &mdash; Eckhart Tolle</span><span class="en-inline">The Power of Now &mdash; Eckhart Tolle</span></h4>
+            <p><span class="he-text">אחד הספרים הרוחניים הנמכרים ביותר בהיסטוריה. מדריך מעמיק לנוכחות, לשחרור מהמחשבות ולחיים מתוך מודעות טהורה.</span><span class="en-text">One of the best-selling spiritual books in history. A profound guide to presence, releasing thoughts, and living from pure awareness.</span></p>
+          </div>
+
+          <div class="res-card">
+            <div class="res-card-top">
+              <span class="res-platform-badge badge-book">ספר</span>
+              <span class="res-topic-badge"><span class="he-inline">יוגה</span><span class="en-inline">Yoga</span></span>
+            </div>
+            <h4><span class="he-inline">אור על היוגה &mdash; B.K.S. Iyengar</span><span class="en-inline">Light on Yoga &mdash; B.K.S. Iyengar</span></h4>
+            <p><span class="he-text">הביבליה של היוגה המודרנית. מדריך מקיף לכל תנוחות האסאנה עם תמונות והסברים &mdash; חובה לכל מתרגל.</span><span class="en-text">The bible of modern yoga. A comprehensive guide to all asana postures with photos and explanations &mdash; a must for every practitioner.</span></p>
+          </div>
+
+          <div class="res-card">
+            <div class="res-card-top">
+              <span class="res-platform-badge badge-book">ספר</span>
+              <span class="res-topic-badge"><span class="he-inline">מדיטציה</span><span class="en-inline">Meditation</span></span>
+            </div>
+            <h4><span class="he-inline">איפה שאתה עומד &mdash; Jon Kabat-Zinn</span><span class="en-inline">Wherever You Go, There You Are &mdash; Jon Kabat-Zinn</span></h4>
+            <p><span class="he-text">מבוא מושלם למיינדפולנס ומדיטציה מבוססת מדע. כתוב בחמימות, פשוט ומעורר השראה לכל מתחיל.</span><span class="en-text">A perfect introduction to mindfulness and science-based meditation. Written warmly, simply, and inspiringly for any beginner.</span></p>
+          </div>
+
+          <div class="res-card">
+            <div class="res-card-top">
+              <span class="res-platform-badge badge-book">ספר</span>
+              <span class="res-topic-badge"><span class="he-inline">צ׳אקרות</span><span class="en-inline">Chakras</span></span>
+            </div>
+            <h4><span class="he-inline">Chakra Healing &mdash; Margarita Alcantara</span><span class="en-inline">Chakra Healing &mdash; Margarita Alcantara</span></h4>
+            <p><span class="he-text">מדריך מעשי ומלא לריפוי הצ׳אקרות &mdash; עם תרגילים, מדיטציות, אבנים ושמנים ארומתרפיים לכל מרכז אנרגיה.</span><span class="en-text">A practical, complete guide to chakra healing &mdash; with exercises, meditations, crystals, and aromatherapy oils for each energy center.</span></p>
+          </div>
+
+          <div class="res-card">
+            <div class="res-card-top">
+              <span class="res-platform-badge badge-book">ספר</span>
+              <span class="res-topic-badge"><span class="he-inline">ריפוי</span><span class="en-inline">Healing</span></span>
+            </div>
+            <h4><span class="he-inline">הגוף שומר את הציון &mdash; Bessel van der Kolk</span><span class="en-inline">The Body Keeps the Score &mdash; Bessel van der Kolk</span></h4>
+            <p><span class="he-text">ספר פורץ דרך על הקשר בין טראומה, גוף ונפש. מסביר למה יוגה, מדיטציה ותרגול גופני הם כלים ריפוי עמוקים.</span><span class="en-text">A groundbreaking book on the connection between trauma, body, and mind. Explains why yoga, meditation, and body practice are deep healing tools.</span></p>
+          </div>
+
+          <div class="res-card">
+            <div class="res-card-top">
+              <span class="res-platform-badge badge-book">ספר</span>
+              <span class="res-topic-badge"><span class="he-inline">רוחניות</span><span class="en-inline">Spirituality</span></span>
+            </div>
+            <h4><span class="he-inline">האלכימאי &mdash; Paulo Coelho</span><span class="en-inline">The Alchemist &mdash; Paulo Coelho</span></h4>
+            <p><span class="he-text">רומן רוחני שמיליונים קראו ברחבי העולם. סיפור על עקיבה אחר החלום האישי ועל הקשבה לשפת הנשמה.</span><span class="en-text">A spiritual novel read by millions worldwide. A story about following your personal legend and listening to the language of the soul.</span></p>
+          </div>
+
+          <!-- USER ADDED BOOKS WILL BE INJECTED HERE BY JS -->
+          <div id="user-books-container"></div>
+
+          <button class="add-book-btn" onclick="openBookModal()">
+            <span class="plus">+</span>
+            <span class="he-inline">הוסיפי ספר מומלץ</span>
+            <span class="en-inline">Add a Recommended Book</span>
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-inner">
+    <div class="fade-in">
+      <span class="section-label"><span class="he-inline">מחשבות וחוכמה</span><span class="en-inline">Thoughts &amp; Wisdom</span></span>
+      <h2 class="section-title"><span class="he-text">מהבלוג שלי</span><span class="en-text">From My Blog</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="blog-grid fade-in" id="blog-grid">
+      <div class="blog-card" onclick="openArticle('yoga1')">
+        <div class="blog-img b1">&#127807;</div>
+        <div class="blog-body">
+          <span class="blog-tag"><span class="he-inline">יוגה</span><span class="en-inline">Yoga</span></span>
+          <h3><span class="he-inline">5 תרגילי יוגה להתחלת יום מושלמת</span><span class="en-inline">5 Yoga Exercises for a Perfect Morning</span></h3>
+          <p class="he-text">תרגולים פשוטים שניתן לעשות בבית בפחות מ-15 דקות כדי לפתוח את הגוף, לעורר את האנרגיה ולהכין את הנפש ליום...</p>
+          <p class="en-text">Simple practices you can do at home in less than 15 minutes to open the body, awaken energy, and prepare the mind for the day...</p>
+          <div class="blog-meta">
+            <span>5 <span class="he-inline">דק׳ קריאה</span><span class="en-inline">min read</span></span>
+            <span><span class="he-inline">מרץ 2026</span><span class="en-inline">March 2026</span></span>
+          </div>
+          <span class="blog-read-btn"><span class="he-inline">קרא/י עוד &#8592;</span><span class="en-inline">Read more &#8594;</span></span>
+        </div>
+      </div>
+      <div class="blog-card" onclick="openArticle('chakra1')">
+        <div class="blog-img b2">&#128256;</div>
+        <div class="blog-body">
+          <span class="blog-tag"><span class="he-inline">צ׳אקרות</span><span class="en-inline">Chakras</span></span>
+          <h3><span class="he-inline">איך לדעת אם הצ׳אקרה שלך חסומה?</span><span class="en-inline">How to Know if Your Chakra is Blocked?</span></h3>
+          <p class="he-text">סימנים גופניים ורגשיים שמצביעים על חסימה אנרגטית, ודרכים פשוטות לפתיחה עצמאית של הזרימה...</p>
+          <p class="en-text">Physical and emotional signs pointing to energetic blockage, and simple ways to independently open the flow...</p>
+          <div class="blog-meta">
+            <span>7 <span class="he-inline">דק׳ קריאה</span><span class="en-inline">min read</span></span>
+            <span><span class="he-inline">פברואר 2026</span><span class="en-inline">February 2026</span></span>
+          </div>
+          <span class="blog-read-btn"><span class="he-inline">קרא/י עוד &#8592;</span><span class="en-inline">Read more &#8594;</span></span>
+        </div>
+      </div>
+      <div class="blog-card" onclick="openArticle('meditation1')">
+        <div class="blog-img b3">&#127774;</div>
+        <div class="blog-body">
+          <span class="blog-tag"><span class="he-inline">מדיטציה</span><span class="en-inline">Meditation</span></span>
+          <h3><span class="he-inline">מדיטציה למתחילים: מאיפה מתחילים?</span><span class="en-inline">Meditation for Beginners: Where to Start?</span></h3>
+          <p class="he-text">מיתוסים נפוצים על מדיטציה, ומדריך מעשי שיעזור לכם להתחיל תרגול קבוע גם אם &#8220;לא מצליחים לשקוט&#8221;...</p>
+          <p class="en-text">Common myths about meditation, and a practical guide to help you start a regular practice even if you can't sit still...</p>
+          <div class="blog-meta">
+            <span>4 <span class="he-inline">דק׳ קריאה</span><span class="en-inline">min read</span></span>
+            <span><span class="he-inline">ינואר 2026</span><span class="en-inline">January 2026</span></span>
+          </div>
+          <span class="blog-read-btn"><span class="he-inline">קרא/י עוד &#8592;</span><span class="en-inline">Read more &#8594;</span></span>
+        </div>
+      </div>
+
+      <!-- DRAFT CARD: chakra-balance -->
+      <div class="blog-card blog-draft" id="draft-card-chakra-balance" onclick="openDraftCard('chakra-balance', 'איך אני יודעת שהצ׳אקרות שלי מאוזנות?', 'chakras')">
+        <div class="blog-draft-img">
+          &#9997;&#65039;
+          <span class="blog-draft-label"><span class="he-inline">ממתין לכתיבה</span><span class="en-inline">Awaiting your writing</span></span>
+        </div>
+        <div class="blog-body">
+          <span class="blog-draft-badge"><span class="he-inline">טיוטה שלי</span><span class="en-inline">My Draft</span></span>
+          <span class="blog-tag"><span class="he-inline">צ׳אקרות</span><span class="en-inline">Chakras</span></span>
+          <h3>
+            <span class="he-inline">איך אני יודעת שהצ׳אקרות שלי מאוזנות?</span>
+            <span class="en-inline">How Do I Know My Chakras Are Balanced?</span>
+          </h3>
+          <p class="he-text">המאמר הזה מחכה לך — לחצי כדי לכתוב את הדעה והניסיון שלך...</p>
+          <p class="en-text">This article is waiting for you — click to write your thoughts and experience...</p>
+          <div class="blog-draft-cta">
+            <span>&#9997;&#65039;</span>
+            <span class="he-inline">לחצי לכתוב את המאמר</span>
+            <span class="en-inline">Click to write the article</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- USER ARTICLES INJECTED HERE -->
+      <div id="user-articles-container"></div>
+
+    </div>
+
+    <!-- ADD ARTICLE BUTTON (owner only) -->
+    <div class="fade-in" style="margin-top:10px;">
+      <button class="add-article-btn" onclick="openWriteModal()">
+        <span class="plus">+</span>
+        <span class="he-inline">כתבי מאמר חדש</span>
+        <span class="en-inline">Write a New Article</span>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner">
+    <div class="fade-in">
+      <span class="section-label"><span class="he-inline">שאלות נפוצות</span><span class="en-inline">FAQ</span></span>
+      <h2 class="section-title"><span class="he-text">שאלות ותשובות</span><span class="en-text">Questions &amp; Answers</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="faq-list fade-in">
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="he-inline">האם צריך ניסיון קודם ביוגה?</span><span class="en-inline">Do I need prior yoga experience?</span>
+          <span class="faq-arrow">&#9660;</span>
+        </button>
+        <div class="faq-answer">
+          <span class="he-text">ממש לא! אני מברכת על כל רמה &#8212; מתחילים לחלוטין ועד מתרגלים מנוסים. כל שיעור מותאם אישית לצרכים ולרמה שלך.</span>
+          <span class="en-text">Not at all! I welcome every level &#8212; from complete beginners to experienced practitioners. Every session is personalized to your needs and level.</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="he-inline">מה ללבוש לשיעור יוגה?</span><span class="en-inline">What should I wear to yoga class?</span>
+          <span class="faq-arrow">&#9660;</span>
+        </button>
+        <div class="faq-answer">
+          <span class="he-text">בגדים נוחים ורפויים שמאפשרים תנועה חופשית. לא צריך נעליים &#8212; תרגלים יחפים. מגבת קטנה שתביאו יכולה לשמש כמשטח.</span>
+          <span class="en-text">Comfortable, loose clothing that allows free movement. No shoes needed &#8212; we practice barefoot. A small towel can serve as a mat if needed.</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="he-inline">האם ניתן לקיים טיפולים בזום?</span><span class="en-inline">Can sessions be held online via Zoom?</span>
+          <span class="faq-arrow">&#9660;</span>
+        </button>
+        <div class="faq-answer">
+          <span class="he-text">כן! כל הטיפולים &#8212; יוגה, מדיטציה, ייעוץ רוחני ואף ריפוי אנרגטי &#8212; זמינים גם בזום. לקוחות מכל העולם מוזמנים.</span>
+          <span class="en-text">Yes! All sessions &#8212; yoga, meditation, spiritual counseling, and even energy healing &#8212; are available via Zoom. Clients from around the world are welcome.</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="he-inline">כמה עולה הפגישה הראשונה?</span><span class="en-inline">How much does the first session cost?</span>
+          <span class="faq-arrow">&#9660;</span>
+        </button>
+        <div class="faq-answer">
+          <span class="he-text">הפגישה הראשונה עולה חצי מחיר &#8212; כדי שתוכל לחוות ולהחליט ללא לחץ. מחיר מלא מהפגישה השנייה. חבילות מיוחדות זמינות לסדרת טיפולים.</span>
+          <span class="en-text">The first session is half price &#8212; so you can experience and decide without pressure. Full price from the second session. Special packages available for a series of treatments.</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="he-inline">מה מדיניות הביטול?</span><span class="en-inline">What is the cancellation policy?</span>
+          <span class="faq-arrow">&#9660;</span>
+        </button>
+        <div class="faq-answer">
+          <span class="he-text">ביטול חינם עד 24 שעות לפני המפגש. ביטול מאוחר יותר יחויב ב-50% ממחיר הטיפול. אנא הודיעו מראש ככל האפשר.</span>
+          <span class="en-text">Free cancellation up to 24 hours before the session. Late cancellations will be charged 50% of the treatment fee. Please notify as early as possible.</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="he-inline">האם ריפוי צ׳אקרות מתאים לכולם?</span><span class="en-inline">Is chakra healing suitable for everyone?</span>
+          <span class="faq-arrow">&#9660;</span>
+        </button>
+        <div class="faq-answer">
+          <span class="he-text">כן! ריפוי צ׳אקרות הוא עדין ובטוח לחלוטין ומתאים לכל גיל ומצב. אין תופעות לוואי. לעיתים מרגישים קלות וחיוניות כבר מהמפגש הראשון.</span>
+          <span class="en-text">Yes! Chakra healing is completely gentle and safe for all ages and conditions. No side effects. Many feel lightness and vitality from the very first session.</span>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="he-inline">כמה פגישות נדרשות לשינוי אמיתי?</span><span class="en-inline">How many sessions for real transformation?</span>
+          <span class="faq-arrow">&#9660;</span>
+        </button>
+        <div class="faq-answer">
+          <span class="he-text">זה שונה לכל אדם, אבל לרוב לאחר 3-6 פגישות מרגישים שינוי עמוק. תרגול עקבי בין הפגישות מאיץ מאוד את התהליך. אני ממליצה על חבילת 5 טיפולים לתחילת דרך.</span>
+          <span class="en-text">It varies for each person, but most feel deep change after 3-6 sessions. Consistent practice between sessions greatly accelerates the process. I recommend a 5-session package to begin.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="fade-in">
+      <span class="section-label"><span class="he-inline">דברו איתי</span><span class="en-inline">Get in Touch</span></span>
+      <h2 class="section-title"><span class="he-text">צור קשר</span><span class="en-text">Contact</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="contact-wrap fade-in">
+      <div class="contact-info">
+        <p class="he-text">אשמח לשמוע ממכם! בין אם יש לכם שאלות, רוצים לדעת עוד, או פשוט רוצים להתחיל &mdash; אני כאן בשבילכם.</p>
+        <p class="en-text">I'd love to hear from you! Whether you have questions, want to know more, or simply want to begin &mdash; I'm here for you.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <span class="ci-icon">&#128205;</span>
+            <div>
+              <div class="ci-label"><span class="he-inline">כתובת</span><span class="en-inline">Address</span></div>
+              <div class="ci-val"><span class="he-inline">רחוב הבוסתן 12, תל אביב</span><span class="en-inline">12 HaBostan St., Tel Aviv</span></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">&#128222;</span>
+            <div>
+              <div class="ci-label"><span class="he-inline">טלפון</span><span class="en-inline">Phone</span></div>
+              <div class="ci-val">050-000-0000</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">&#9993;&#65039;</span>
+            <div>
+              <div class="ci-label"><span class="he-inline">מייל</span><span class="en-inline">Email</span></div>
+              <div class="ci-val">maya@neshamashlema.co.il</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">&#128336;</span>
+            <div>
+              <div class="ci-label"><span class="he-inline">שעות פעילות</span><span class="en-inline">Hours</span></div>
+              <div class="ci-val"><span class="he-inline">א׳–ה׳: 09:00–19:00</span><span class="en-inline">Sun–Thu: 09:00–19:00</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="social-row">
+          <a class="social-btn" href="#" title="Instagram">&#128247;</a>
+          <a class="social-btn" href="#" title="Facebook">&#128216;</a>
+          <a class="social-btn" href="#" title="WhatsApp">&#128172;</a>
+          <a class="social-btn" href="#" title="YouTube">&#9654;&#65039;</a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <form onsubmit="submitContact(event)">
+          <div class="form-group">
+            <label><span class="he-inline">שמך</span><span class="en-inline">Your Name</span></label>
+            <input type="text" required placeholder="שם מלא / Full Name" />
+          </div>
+          <div class="form-group">
+            <label><span class="he-inline">מייל</span><span class="en-inline">Email</span></label>
+            <input type="email" required placeholder="you@email.com" />
+          </div>
+          <div class="form-group">
+            <label><span class="he-inline">נושא</span><span class="en-inline">Subject</span></label>
+            <input type="text" placeholder="מה בלבך? / What's on your mind?" />
+          </div>
+          <div class="form-group">
+            <label><span class="he-inline">הודעה</span><span class="en-inline">Message</span></label>
+            <textarea style="height:120px;" placeholder="כתבו לי..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">
+            <span class="he-inline">שליחת הודעה &#10148;</span><span class="en-inline">Send Message &#10148;</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Beautiful <span>Soul</span></div>
+  <p class="footer-tagline">
+    <span class="he-inline">&#8220;כי נשמתך היא הדרך הביתה&#8221;</span>
+    <span class="en-inline">&#8220;For your soul is the way home&#8221;</span>
+  </p>
+  <div class="footer-links">
+    <a href="#home"><span class="he-inline">בית</span><span class="en-inline">Home</span></a>
+    <a href="#about"><span class="he-inline">אודות</span><span class="en-inline">About</span></a>
+    <a href="#services"><span class="he-inline">שירותים</span><span class="en-inline">Services</span></a>
+    <a href="#chakras"><span class="he-inline">צ׳אקרות</span><span class="en-inline">Chakras</span></a>
+    <a href="#meditations"><span class="he-inline">מדיטציות</span><span class="en-inline">Meditations</span></a>
+    <a href="#booking"><span class="he-inline">קביעת תור</span><span class="en-inline">Book</span></a>
+    <a href="#gallery"><span class="he-inline">גלרייה</span><span class="en-inline">Gallery</span></a>
+    <a href="#tools"><span class="he-inline">כלים</span><span class="en-inline">Tools</span></a>
+    <a href="#faq"><span class="he-inline">שאלות</span><span class="en-inline">FAQ</span></a>
+    <a href="#blog"><span class="he-inline">בלוג</span><span class="en-inline">Blog</span></a>
+    <a href="#contact"><span class="he-inline">צור קשר</span><span class="en-inline">Contact</span></a>
+  </div>
+  <p class="footer-copy">&#169; 2026 Beautiful Soul &middot; All rights reserved &#127807;</p>
+</footer>
+
+<script>
+  // ===== LOADING SCREEN =====
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const ls = document.getElementById('loading-screen');
+      ls.classList.add('fade-out');
+      setTimeout(() => ls.remove(), 1000);
+    }, 1600);
+    // Show newsletter after 8 seconds
+    setTimeout(() => { if (!nlDismissed) openNl(); }, 8000);
+  });
+
+  // ===== NEWSLETTER =====
+  let nlDismissed = false;
+  function openNl() { document.getElementById('nl-overlay').classList.add('show'); }
+  function closeNl() { nlDismissed = true; document.getElementById('nl-overlay').classList.remove('show'); }
+  function nlOverlayClick(e) { if (e.target === document.getElementById('nl-overlay')) closeNl(); }
+  function submitNl() {
+    const email = document.getElementById('nl-email').value;
+    if (!email || !email.includes('@')) { document.getElementById('nl-email').style.borderColor='#e05c5c'; return; }
+    const card = document.querySelector('.nl-card');
+    card.innerHTML = '<span class="nl-icon">&#127800;</span><div class="nl-title" style="color:var(--green)">'+
+      (isEn ? 'Thank you! Check your inbox soon &#128140;' : '!תודה! בדקו את המייל בקרוב &#128140;')+'</div>';
+    setTimeout(closeNl, 2500);
+  }
+
+  // ===== AMBIENT MUSIC =====
+  let musicCtx = null, musicNodes = [], musicPlaying = false;
+  function toggleMusic() {
+    if (musicPlaying) {
+      stopMusic();
+    } else {
+      startMusic();
+    }
+  }
+  function startMusic() {
+    try {
+      musicCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const freqs = [174, 261.6, 348, 432];
+      musicNodes = [];
+      freqs.forEach((freq, i) => {
+        const osc = musicCtx.createOscillator();
+        const gain = musicCtx.createGain();
+        const pan = musicCtx.createStereoPanner ? musicCtx.createStereoPanner() : null;
+        osc.type = i === 0 ? 'sine' : 'sine';
+        osc.frequency.value = freq;
+        gain.gain.value = i === 0 ? 0.06 : 0.025;
+        if (pan) { pan.pan.value = i % 2 === 0 ? -0.2 : 0.2; osc.connect(gain); gain.connect(pan); pan.connect(musicCtx.destination); }
+        else { osc.connect(gain); gain.connect(musicCtx.destination); }
+        osc.start();
+        musicNodes.push({ osc, gain });
+      });
+      musicPlaying = true;
+      document.getElementById('music-fab').classList.add('playing');
+      document.getElementById('music-fab').innerHTML = '&#9646;&#9646;';
+    } catch(e) { console.log('Audio not supported'); }
+  }
+  function stopMusic() {
+    musicNodes.forEach(n => { try { n.gain.gain.linearRampToValueAtTime(0, musicCtx.currentTime + 0.8); setTimeout(()=>n.osc.stop(), 900); } catch(e){} });
+    musicNodes = [];
+    musicPlaying = false;
+    document.getElementById('music-fab').classList.remove('playing');
+    document.getElementById('music-fab').innerHTML = '&#127925;';
+  }
+
+  // ===== COUNTDOWN =====
+  const workshopDate = new Date('2026-07-15T10:00:00');
+  function updateCountdown() {
+    const now = new Date();
+    const diff = workshopDate - now;
+    if (diff <= 0) {
+      ['cd-d','cd-h','cd-m','cd-s'].forEach(id => { document.getElementById(id).textContent = '00'; });
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ===== FAQ ACCORDION =====
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // Language toggle
+  let isEn = false;
+  function toggleLang() {
+    isEn = !isEn;
+    const body = document.body;
+    const btn = document.getElementById('lang-btn');
+    if (isEn) {
+      body.classList.add('en');
+      body.setAttribute('lang', 'en');
+      body.setAttribute('dir', 'ltr');
+      btn.textContent = 'עב';
+    } else {
+      body.classList.remove('en');
+      body.setAttribute('lang', 'he');
+      body.setAttribute('dir', 'rtl');
+      btn.textContent = 'EN';
+    }
+  }
+
+  // Mobile menu
+  let menuOpen = false;
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    document.getElementById('nav-menu').classList.toggle('open', menuOpen);
+  }
+  function closeMenu() {
+    menuOpen = false;
+    document.getElementById('nav-menu').classList.remove('open');
+  }
+
+  // Scroll header shadow
+  window.addEventListener('scroll', () => {
+    document.getElementById('main-header').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ===== BEGINNER STRIPS =====
+  function toggleStrip(el) {
+    const wasActive = el.classList.contains('active');
+    document.querySelectorAll('.beginner-strip').forEach(s => s.classList.remove('active'));
+    if (!wasActive) el.classList.add('active');
+  }
+
+  // ===== TOOLS TAB SWITCHING =====
+  function switchTab(btn, name) {
+    document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    btn.classList.add('active');
+    if (name !== 'breathing' && breathRunning) toggleBreath();
+    if (name !== 'timer' && timerRunning) { timerRunning = false; clearInterval(timerInterval); updateTimerBtn(); }
+  }
+
+  // ===== BREATHING TOOL =====
+  let breathRunning = false;
+  let breathPhase = 0;
+  let breathSecs = 4;
+  let breathCountdown = null;
+  const PHASES = [
+    { he: 'שאפי', en: 'Inhale', dur: 4, scale: 1.38 },
+    { he: 'החזיקי', en: 'Hold', dur: 4, scale: 1.38 },
+    { he: 'נשפי', en: 'Exhale', dur: 4, scale: 1.0 }
+  ];
+
+  function toggleBreath() {
+    breathRunning ? stopBreath() : startBreath();
+  }
+
+  function startBreath() {
+    breathRunning = true;
+    const btn = document.getElementById('breath-btn');
+    btn.innerHTML = isEn ? '&#9646;&#9646; Stop' : '&#9646;&#9646; עצור';
+    breathPhase = 0;
+    runBreathPhase();
+  }
+
+  function stopBreath() {
+    breathRunning = false;
+    clearTimeout(breathCountdown);
+    const circle = document.getElementById('breath-circle');
+    circle.style.transition = 'transform 0.8s ease';
+    circle.style.transform = 'scale(1)';
+    const btn = document.getElementById('breath-btn');
+    btn.innerHTML = isEn ? '&#9654; Start' : '&#9654; התחל';
+    document.getElementById('breath-phase-lbl').innerHTML = isEn ? '<span class="en-inline">Ready</span>' : '<span class="he-inline">מוכן</span>';
+    document.getElementById('breath-count-num').textContent = '4';
+    [0,1,2].forEach(i => { document.getElementById('bpr-'+i).classList.toggle('cur', i===0); });
+  }
+
+  function runBreathPhase() {
+    if (!breathRunning) return;
+    const ph = PHASES[breathPhase];
+    const circle = document.getElementById('breath-circle');
+    [0,1,2].forEach(i => document.getElementById('bpr-'+i).classList.toggle('cur', i===breathPhase));
+    document.getElementById('breath-phase-lbl').textContent = isEn ? ph.en : ph.he;
+
+    if (breathPhase === 0) {
+      circle.style.transition = `transform ${ph.dur}s ease-in`;
+      circle.style.transform = `scale(${ph.scale})`;
+    } else if (breathPhase === 1) {
+      circle.style.transition = 'none';
+      circle.style.transform = `scale(${ph.scale})`;
+    } else {
+      circle.style.transition = `transform ${ph.dur}s ease-out`;
+      circle.style.transform = 'scale(1)';
+    }
+
+    breathSecs = ph.dur;
+    document.getElementById('breath-count-num').textContent = breathSecs;
+
+    let elapsed = 0;
+    function tick() {
+      if (!breathRunning) return;
+      elapsed++;
+      breathSecs = ph.dur - elapsed;
+      document.getElementById('breath-count-num').textContent = Math.max(0, breathSecs);
+      if (elapsed >= ph.dur) {
+        breathPhase = (breathPhase + 1) % 3;
+        runBreathPhase();
+      } else {
+        breathCountdown = setTimeout(tick, 1000);
+      }
+    }
+    breathCountdown = setTimeout(tick, 1000);
+  }
+
+  // ===== MEDITATION TIMER =====
+  const CIRC = 2 * Math.PI * 92;
+  let timerTotal = 300;
+  let timerRemaining = 300;
+  let timerRunning = false;
+  let timerInterval = null;
+
+  function setTimer(btn, mins) {
+    document.querySelectorAll('.timer-preset-btn').forEach(b => b.classList.remove('sel'));
+    btn.classList.add('sel');
+    timerRunning = false;
+    clearInterval(timerInterval);
+    timerTotal = mins * 60;
+    timerRemaining = timerTotal;
+    updateTimerDisplay();
+    updateTimerBtn();
+    document.getElementById('timer-done-msg').style.display = 'none';
+  }
+
+  function toggleTimer() {
+    if (timerRemaining <= 0) { resetTimer(); return; }
+    timerRunning = !timerRunning;
+    if (timerRunning) {
+      timerInterval = setInterval(() => {
+        timerRemaining--;
+        updateTimerDisplay();
+        if (timerRemaining <= 0) {
+          clearInterval(timerInterval);
+          timerRunning = false;
+          updateTimerBtn();
+          timerDone();
+        }
+      }, 1000);
+    } else {
+      clearInterval(timerInterval);
+    }
+    updateTimerBtn();
+  }
+
+  function resetTimer() {
+    timerRunning = false;
+    clearInterval(timerInterval);
+    timerRemaining = timerTotal;
+    updateTimerDisplay();
+    updateTimerBtn();
+    document.getElementById('timer-done-msg').style.display = 'none';
+  }
+
+  function updateTimerBtn() {
+    const btn = document.getElementById('t-start-btn');
+    if (timerRunning) {
+      btn.innerHTML = isEn ? '&#9646;&#9646; Pause' : '&#9646;&#9646; השהה';
+    } else if (timerRemaining < timerTotal && timerRemaining > 0) {
+      btn.innerHTML = isEn ? '&#9654; Resume' : '&#9654; המשך';
+    } else {
+      btn.innerHTML = isEn ? '&#9654; Start' : '&#9654; התחל';
+    }
+  }
+
+  function updateTimerDisplay() {
+    const m = Math.floor(timerRemaining / 60);
+    const s = timerRemaining % 60;
+    document.getElementById('timer-digits').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    const ratio = timerTotal > 0 ? timerRemaining / timerTotal : 1;
+    const offset = CIRC * (1 - ratio);
+    const prog = document.getElementById('t-prog');
+    prog.style.strokeDasharray = CIRC;
+    prog.style.strokeDashoffset = offset;
+  }
+
+  function timerDone() {
+    document.getElementById('timer-done-msg').style.display = 'block';
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [0, 0.5, 1.1].forEach(delay => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = 432;
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(0, ctx.currentTime + delay);
+        gain.gain.linearRampToValueAtTime(0.4, ctx.currentTime + delay + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 2.5);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + 2.5);
+      });
+    } catch(e) {}
+  }
+
+  // Initialize timer display
+  updateTimerDisplay();
+
+  // ===== CHAKRA QUIZ =====
+  const chakraDB = [
+    { emoji:'&#128308;', he:'מולדהרה &mdash; צ׳אקרת השורש', en:'Muladhara &mdash; Root Chakra',
+      dh:'צ׳אקרת השורש שלך מבקשת תשומת לב. עבוד על ביסוס: הליכה יחפה בטבע, מדיטציות שורש, ואכילה מזינה ומחברת לאדמה.',
+      de:'Your root chakra is calling for attention. Try grounding practices: barefoot walks in nature, root meditations, and nourishing earthy foods.' },
+    { emoji:'&#128992;', he:'סוודהיסטהנה &mdash; צ׳אקרת היצירה', en:'Svadhisthana &mdash; Sacral Chakra',
+      dh:'צ׳אקרת היצירה מבקשת ביטוי. הזמן לכתוב, לצייר, לרקוד ולפתוח את הלב לרגש ולאינטימיות בטוחה.',
+      de:'Your sacral chakra seeks expression. Time to write, paint, dance &mdash; and open your heart to emotion and safe intimacy.' },
+    { emoji:'&#128993;', he:'מניפורה &mdash; צ׳אקרת הכוח', en:'Manipura &mdash; Solar Plexus Chakra',
+      dh:'צ׳אקרת הכוח האישי שלך זקוקה לחיזוק. תרגל הגדרת גבולות בריאים ויוגה ממוקדת בליבה שמחזקת ביטחון עצמי.',
+      de:'Your personal power chakra needs strengthening. Practice healthy boundary-setting and core-focused yoga that builds self-confidence.' },
+    { emoji:'&#128994;', he:'אנהאטה &mdash; צ׳אקרת הלב', en:'Anahata &mdash; Heart Chakra',
+      dh:'צ׳אקרת הלב שלך מבקשת פתיחה. מדיטציות אהבה עצמית, תרגולי אמפתיה, ואפשר לעצמך לאהוב ולהיאהב ללא פחד.',
+      de:'Your heart chakra seeks to open. Try self-love meditations, empathy practices, and allow yourself to love and be loved without fear.' },
+    { emoji:'&#128309;', he:'וישודהה &mdash; צ׳אקרת הגרון', en:'Vishuddha &mdash; Throat Chakra',
+      dh:'צ׳אקרת הגרון שלך מבקשת קול. שיר, כתוב, דבר &mdash; תן לעצמך להגיד את האמת שלך בעדינות ובאומץ.',
+      de:'Your throat chakra seeks a voice. Sing, write, speak &mdash; allow yourself to say your truth with both gentleness and courage.' },
+    { emoji:'&#128995;', he:'אג׳נה &mdash; עין שלישית', en:'Ajna &mdash; Third Eye Chakra',
+      dh:'צ׳אקרת העין השלישית מחפשת חדות. תרגל מדיטציה שקטה, כתיבת יומן, והקשב לחלומות שלך &mdash; הם נושאים חוכמה.',
+      de:'Your third eye seeks clarity. Practice silent meditation, journaling, and listen to your dreams &mdash; they carry wisdom.' },
+    { emoji:'&#128996;', he:'סהסרארה &mdash; צ׳אקרת הכתר', en:'Sahasrara &mdash; Crown Chakra',
+      dh:'צ׳אקרת הכתר שלך מבקשת חיבור. פתח את עצמך למרחב הרוחני דרך מדיטציה עמוקה, תפילה, או תרגול מודעות.',
+      de:'Your crown chakra seeks connection. Open yourself to the spiritual realm through deep meditation, prayer, or awareness practice.' }
+  ];
+
+  function submitQuiz() {
+    const scores = [];
+    for (let i = 0; i < 7; i++) {
+      const sel = document.querySelector(`input[name="q${i}"]:checked`);
+      scores.push(sel ? parseInt(sel.value) : 3);
+    }
+    const minVal = Math.min(...scores);
+    const idx = scores.indexOf(minVal);
+    const c = chakraDB[idx];
+    document.getElementById('quiz-form').style.display = 'none';
+    const box = document.getElementById('quiz-result-box');
+    box.style.display = 'block';
+    document.getElementById('qr-icon').innerHTML = c.emoji;
+    document.getElementById('qr-name').innerHTML = isEn ? c.en : c.he;
+    document.getElementById('qr-desc-he').textContent = c.dh;
+    document.getElementById('qr-desc-en').textContent = c.de;
+  }
+
+  function retryQuiz() {
+    document.getElementById('quiz-form').style.display = 'block';
+    document.getElementById('quiz-result-box').style.display = 'none';
+    document.querySelectorAll('#quiz-form input[type=radio]').forEach(r => r.checked = false);
+  }
+
+  // ===== BOOKING FORM =====
+  function submitBooking(e) {
+    e.preventDefault();
+    document.getElementById('booking-form').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+
+  // Contact form
+  function submitContact(e) {
+    e.preventDefault();
+    e.target.innerHTML = '<div style="text-align:center;padding:40px 20px;color:var(--green);font-family:Playfair Display,serif;font-size:1.1rem;line-height:1.8;">&#127800;<br><br>תודה! נחזור אליך בקרוב &#128591;<br><em style="font-size:0.9rem;color:var(--text-light)">Thank you! We\'ll be in touch soon.</em></div>';
+  }
+
+  // ===== ADD BOOK FEATURE =====
+  const BOOKS_KEY = 'neshama_user_books';
+
+  function openBookModal() {
+    // Clear previous inputs
+    document.getElementById('b-title').value = '';
+    document.getElementById('b-author').value = '';
+    document.getElementById('b-topic').value = 'spirituality';
+    document.getElementById('b-desc').value = '';
+    document.getElementById('book-modal-overlay').classList.add('show');
+    document.getElementById('b-title').focus();
+  }
+
+  function closeBookModal() {
+    document.getElementById('book-modal-overlay').classList.remove('show');
+  }
+
+  function bookOverlayClick(e) {
+    if (e.target === document.getElementById('book-modal-overlay')) closeBookModal();
+  }
+
+  function saveBook() {
+    const title  = document.getElementById('b-title').value.trim();
+    const author = document.getElementById('b-author').value.trim();
+    const topicEl = document.getElementById('b-topic');
+    const topicVal = topicEl.value;
+    const topicText = topicEl.options[topicEl.selectedIndex].text;
+    const desc   = document.getElementById('b-desc').value.trim();
+
+    if (!title) {
+      document.getElementById('b-title').focus();
+      document.getElementById('b-title').style.borderColor = 'var(--chakra1)';
+      setTimeout(() => document.getElementById('b-title').style.borderColor = '', 1500);
+      return;
+    }
+
+    const book = {
+      id: Date.now(),
+      title,
+      author,
+      topicVal,
+      topicText,
+      desc
+    };
+
+    // Save to localStorage
+    const books = getUserBooks();
+    books.push(book);
+    localStorage.setItem(BOOKS_KEY, JSON.stringify(books));
+
+    // Render it
+    renderUserBook(book);
+    closeBookModal();
+  }
+
+  function getUserBooks() {
+    try {
+      return JSON.parse(localStorage.getItem(BOOKS_KEY) || '[]');
+    } catch(e) {
+      return [];
+    }
+  }
+
+  function renderUserBook(book) {
+    const container = document.getElementById('user-books-container');
+    const card = document.createElement('div');
+    card.className = 'res-card user-book';
+    card.dataset.bookId = book.id;
+
+    const topicHe = {
+      spirituality: 'רוחניות', yoga: 'יוגה', meditation: 'מדיטציה',
+      chakras: 'צ׳אקרות', healing: 'ריפוי', other: 'אחר'
+    };
+    const topicEn = {
+      spirituality: 'Spirituality', yoga: 'Yoga', meditation: 'Meditation',
+      chakras: 'Chakras', healing: 'Healing', other: 'Other'
+    };
+
+    const heTop = topicHe[book.topicVal] || book.topicText;
+    const enTop = topicEn[book.topicVal] || book.topicText;
+    const authorPart = book.author ? ` &mdash; ${book.author}` : '';
+    const descPart = book.desc
+      ? `<p><span class="he-text">${book.desc}</span><span class="en-text">${book.desc}</span></p>`
+      : '';
+
+    card.innerHTML = `
+      <button class="delete-book-btn" onclick="deleteUserBook(${book.id})" title="מחקי ספר / Delete book">&#10005;</button>
+      <div class="res-card-top">
+        <span class="res-platform-badge badge-book">ספר</span>
+        <span class="res-topic-badge">
+          <span class="he-inline">${heTop}</span>
+          <span class="en-inline">${enTop}</span>
+        </span>
+      </div>
+      <h4>
+        <span class="he-inline">${title}${authorPart}</span>
+        <span class="en-inline">${title}${authorPart}</span>
+      </h4>
+      ${descPart}
+    `;
+
+    container.appendChild(card);
+  }
+
+  function deleteUserBook(id) {
+    // Remove from DOM
+    const card = document.querySelector(`.res-card.user-book[data-book-id="${id}"]`);
+    if (card) {
+      card.style.opacity = '0';
+      card.style.transform = 'scale(0.9)';
+      card.style.transition = 'all 0.25s ease';
+      setTimeout(() => card.remove(), 260);
+    }
+    // Remove from localStorage
+    const books = getUserBooks().filter(b => b.id !== id);
+    localStorage.setItem(BOOKS_KEY, JSON.stringify(books));
+  }
+
+  function loadUserBooks() {
+    const books = getUserBooks();
+    books.forEach(renderUserBook);
+  }
+
+  // Load saved books on page start
+  loadUserBooks();
+
+  // ===== BLOG: ARTICLE READER & WRITER =====
+  const ARTICLES_KEY = 'beautiful_soul_articles';
+  let isEnLang = false; // mirrors the global isEn
+  let currentDraftId = null; // tracks if we're writing for a specific draft card
+
+  // Static article content for the 3 built-in articles
+  const STATIC_ARTICLES = {
+    yoga1: {
+      tag: { he: 'יוגה', en: 'Yoga' },
+      title: { he: '5 תרגילי יוגה להתחלת יום מושלמת', en: '5 Yoga Exercises for a Perfect Morning' },
+      meta: { he: '5 דק׳ קריאה &nbsp;·&nbsp; מרץ 2026', en: '5 min read &nbsp;·&nbsp; March 2026' },
+      body: {
+        he: `<p>הבוקר הוא מתנה. הרגע שבו אנחנו פוקחות את העיניים הוא הזמן הכי טהור ביום — לפני הרעש, לפני המסכים, לפני הלחץ. 15 דקות של יוגה בוקר יכולות לשנות את כל גוון היום שלך.</p>
+<h3>1. חתול-פרה (Cat-Cow)</h3>
+<p>על ארבע, כפות הידיים מתחת לכתפיים. בנשיפה — גב עגול כמו חתול, ראש נמוך. בשאיפה — גב קעור, ראש מורם. חזרי 8 פעמים. זה ממש מעיר את עמוד השדרה ושולח אנרגיה לכל הגוף.</p>
+<h3>2. ילד (Balasana)</h3>
+<p>שבי על העקבים, מתחי את הידיים קדימה, מצחך על המזרן. נשמי עמוק 5 פעמים. תנוחת הילד מרגיעה את מערכת העצבים ומכינה את הגוף לתרגול עמוק יותר.</p>
+<h3>3. לוחם I (Virabhadrasana I)</h3>
+<p>רגל ימין קדימה בכפיפת ברך 90 מעלות, רגל שמאל אחורה ישרה. ידיים למעלה, מבט קדימה. החזיקי 5 נשימות, החליפי צדדים. בונה כוח, מגביר ביטחון.</p>
+<h3>4. כלב מביט מטה (Adho Mukha Svanasana)</h3>
+<p>צורת V הפוכה עם הגוף. כפות הידיים לרצפה, עקבות מכוונות למטה. נשמי 8 נשימות עמוקות. זה המתיחה המלאה ביותר — לגב, לרגליים, לזרועות.</p>
+<h3>5. שבת שלווה (Savasana)</h3>
+<p>5 דקות שכיבה שקטה, לגמרי ספוגה. עצמי את העיניים, שחרר את כל המתח מהגוף. זה לא עצלנות — זה הרגע שבו הגוף משלב את כל עבודת הבוקר לתוכו.</p>
+<p>התחילי עם שלוש תנוחות אם 15 דקות נשמע הרבה. הקביעות חשובה יותר מהמשך. יום אחרי יום, הגוף שלך ילמד לצפות את הבוקר הזה.</p>`,
+        en: `<p>Morning is a gift. The moment we open our eyes is the purest time of day — before the noise, before the screens, before the pressure. 15 minutes of morning yoga can change the entire tone of your day.</p>
+<h3>1. Cat-Cow (Marjaryasana-Bitilasana)</h3>
+<p>On all fours, hands under shoulders. On the exhale — round your back like a cat, head down. On the inhale — arch your back, head up. Repeat 8 times. This truly awakens the spine and sends energy throughout the body.</p>
+<h3>2. Child's Pose (Balasana)</h3>
+<p>Sit on your heels, stretch your arms forward, forehead on the mat. Breathe deeply 5 times. Child's pose calms the nervous system and prepares the body for deeper practice.</p>
+<h3>3. Warrior I (Virabhadrasana I)</h3>
+<p>Right foot forward with a 90-degree knee bend, left leg straight behind. Arms up, gaze forward. Hold for 5 breaths, switch sides. Builds strength, boosts confidence.</p>
+<h3>4. Downward-Facing Dog (Adho Mukha Svanasana)</h3>
+<p>Inverted V-shape with your body. Palms to the floor, heels pressing down. Breathe 8 deep breaths. This is the most complete stretch — for the back, legs, and arms.</p>
+<h3>5. Corpse Pose (Savasana)</h3>
+<p>5 minutes of quiet lying down, fully absorbed. Close your eyes, release all tension from your body. This is not laziness — it's the moment the body integrates all the morning's work.</p>
+<p>Start with just three poses if 15 minutes seems like a lot. Consistency matters more than duration. Day by day, your body will learn to look forward to this morning ritual.</p>`
+      }
+    },
+    chakra1: {
+      tag: { he: 'צ׳אקרות', en: 'Chakras' },
+      title: { he: 'איך לדעת אם הצ׳אקרה שלך חסומה?', en: 'How to Know if Your Chakra is Blocked?' },
+      meta: { he: '7 דק׳ קריאה &nbsp;·&nbsp; פברואר 2026', en: '7 min read &nbsp;·&nbsp; February 2026' },
+      body: {
+        he: `<p>הצ׳אקרות הן מרכזי אנרגיה בגוף שמשפיעים על הבריאות הפיזית, הרגשית והרוחנית שלנו. כשאחת מהן חסומה — הגוף מדבר. הוא תמיד מדבר. השאלה היא האם אנחנו מקשיבות.</p>
+<h3>סימנים כלליים לחסימה אנרגטית</h3>
+<p>עייפות כרונית ללא סיבה ברורה, תחושת "תקיעות" בחיים, כאבים גופניים שחוזרים לאותו מקום, קושי לתקשר או להרגיש, חוסר מוטיבציה — כל אלה עשויים להצביע על חסימה בצ׳אקרה מסוימת.</p>
+<h3>הצ׳אקרה הבסיסית (מולאדהרה)</h3>
+<p>קשורה לביטחון, לגוף, לשרשור. סימני חסימה: חרדה, כאבי גב תחתון, תחושת חוסר שייכות לעולם. פתיחה: הליכה יחפה על האדמה, עיסוק בגינון, תרגילי עמידה.</p>
+<h3>הצ׳אקרה הלבית (אנהאטה)</h3>
+<p>קשורה לאהבה, לחמלה, ליחסים. סימני חסימה: קושי לקבל אהבה, דחייה, כאבים בחזה ובלב. פתיחה: מדיטציית אהבה עצמית, חיבוקים, נשימה לתוך הלב.</p>
+<h3>הצ׳אקרה הגרונית (וישודהה)</h3>
+<p>קשורה לביטוי, לאמת, לתקשורת. סימני חסימה: קושי לדבר על רגשות, כאבי גרון חוזרים, הרגשה שאף אחד לא שומע. פתיחה: שירה, כתיבה, צעקה לים.</p>
+<h3>מה לעשות?</h3>
+<p>אל תנסי לפתוח הכל בבת אחת. בחרי צ׳אקרה אחת שמרגישה הכי "תקועה" ועבדי איתה בעדינות — מדיטציה, צ׳אקרה ספציפית, ריפוי אנרגטי, יוגה ממוקדת. הגוף יודע לרפא את עצמו — הוא רק צריך רשות.</p>`,
+        en: `<p>Chakras are energy centers in the body that influence our physical, emotional, and spiritual health. When one is blocked — the body speaks. It always speaks. The question is whether we're listening.</p>
+<h3>General Signs of Energetic Blockage</h3>
+<p>Chronic fatigue without a clear cause, a feeling of being "stuck" in life, physical pains that return to the same place, difficulty communicating or feeling, lack of motivation — all of these may indicate a blockage in a particular chakra.</p>
+<h3>Root Chakra (Muladhara)</h3>
+<p>Connected to security, the body, and grounding. Signs of blockage: anxiety, lower back pain, feeling disconnected from the world. Opening: walking barefoot on earth, gardening, standing yoga poses.</p>
+<h3>Heart Chakra (Anahata)</h3>
+<p>Connected to love, compassion, and relationships. Signs of blockage: difficulty receiving love, withdrawal, chest and heart pains. Opening: self-love meditation, hugs, breathing into the heart.</p>
+<h3>Throat Chakra (Vishuddha)</h3>
+<p>Connected to expression, truth, and communication. Signs of blockage: difficulty speaking about feelings, recurring sore throats, feeling unheard. Opening: singing, writing, shouting into the sea.</p>
+<h3>What To Do?</h3>
+<p>Don't try to open everything at once. Choose one chakra that feels most "stuck" and work with it gently — specific meditation, energy healing, focused yoga. The body knows how to heal itself — it just needs permission.</p>`
+      }
+    },
+    meditation1: {
+      tag: { he: 'מדיטציה', en: 'Meditation' },
+      title: { he: 'מדיטציה למתחילים: מאיפה מתחילים?', en: 'Meditation for Beginners: Where to Start?' },
+      meta: { he: '4 דק׳ קריאה &nbsp;·&nbsp; ינואר 2026', en: '4 min read &nbsp;·&nbsp; January 2026' },
+      body: {
+        he: `<p>&#8220;אני לא יכולה לשבת בשקט&#8221;. &#8220;המחשבות שלי לא נעצרות&#8221;. &#8220;אני לא טובה במדיטציה&#8221;. אם חשבת אחת מהמחשבות האלה — את בדיוק במקום הנכון. מדיטציה לא אומרת לרוקן את הראש. זה מיתוס.</p>
+<h3>מה זה בעצם מדיטציה?</h3>
+<p>מדיטציה היא תרגול של תשומת לב. אנחנו לא מנסות לעצור את המחשבות — אנחנו מתרגלות לשים לב כשנסחפנו, ולחזור. זה הכל. ובכל פעם שאת שמה לב ושבה — זה הצלחה, לא כישלון.</p>
+<h3>הדרך הפשוטה ביותר להתחיל</h3>
+<p>שבי בנוחות — על כיסא, על הרצפה, לא משנה. עצמי את העיניים. שים לב לנשימה שלך — לאוויר שנכנס ויוצא. כשמחשבה מגיעה (והיא תגיע) — פשוט שמי לב שהיא שם, ותחזרי לנשימה. זה הכל.</p>
+<h3>כמה זמן?</h3>
+<p>התחילי עם 3 דקות. רק 3. כל יום, באותה שעה. אחרי שבועיים — 5 דקות. אחרי חודש — 10. הקביעות היומית של 3 דקות שווה יותר מ-45 דקות פעם בשבוע.</p>
+<h3>סימנים שהתרגול עובד</h3>
+<p>לא תחוש פתאום שלווה מוחלטת. אבל לאט לאט — תשימי לב שאת מגיבה פחות מהר לדברים שמרגיזים. שיש רגע קצר של עצירה לפני התגובה. שאת פחות בראש ויותר בגוף. זה סימן שהתרגול עובד.</p>
+<p>כולנו מתחילות מאיפשהו. הדרך הכי טובה למדיטציה היא פשוט להתחיל — היום, עכשיו, 3 דקות.</p>`,
+        en: `<p>"I can't sit still." "My thoughts won't stop." "I'm not good at meditation." If you've thought any of these — you're in exactly the right place. Meditation does not mean emptying your mind. That's a myth.</p>
+<h3>What is Meditation, Really?</h3>
+<p>Meditation is a practice of attention. We're not trying to stop thoughts — we're practicing noticing when we've drifted, and returning. That's all. And every time you notice and return — that's success, not failure.</p>
+<h3>The Simplest Way to Start</h3>
+<p>Sit comfortably — on a chair, on the floor, it doesn't matter. Close your eyes. Pay attention to your breath — the air coming in and going out. When a thought arrives (and it will) — just notice it's there, and return to the breath. That's it.</p>
+<h3>How Long?</h3>
+<p>Start with 3 minutes. Just 3. Every day, at the same time. After two weeks — 5 minutes. After a month — 10. Daily consistency of 3 minutes is worth more than 45 minutes once a week.</p>
+<h3>Signs Your Practice is Working</h3>
+<p>You won't suddenly feel total bliss. But slowly — you'll notice you react less quickly to things that upset you. That there's a brief moment of pause before reaction. That you're less in your head and more in your body. That's the sign the practice is working.</p>
+<p>We all start somewhere. The best way to meditate is simply to begin — today, now, 3 minutes.</p>`
+      }
+    }
+  };
+
+  function openArticle(id) {
+    const isEn = document.body.classList.contains('en');
+    const lang = isEn ? 'en' : 'he';
+
+    let article;
+    if (STATIC_ARTICLES[id]) {
+      article = STATIC_ARTICLES[id];
+      document.getElementById('ar-tag').textContent = article.tag[lang];
+      document.getElementById('ar-title').textContent = article.title[lang];
+      document.getElementById('ar-meta').innerHTML = article.meta[lang];
+      document.getElementById('ar-body').innerHTML = article.body[lang];
+    } else {
+      // User article from localStorage
+      const userArticles = getUserArticles();
+      const ua = userArticles.find(a => String(a.id) === String(id));
+      if (!ua) return;
+      const catLabels = {
+        yoga: { he: 'יוגה', en: 'Yoga' },
+        spirituality: { he: 'רוחניות', en: 'Spirituality' },
+        meditation: { he: 'מדיטציה', en: 'Meditation' },
+        chakras: { he: 'צ׳אקרות', en: 'Chakras' },
+        healing: { he: 'ריפוי', en: 'Healing' },
+        other: { he: 'אחר', en: 'Other' }
+      };
+      const catLabel = (catLabels[ua.cat] || {})[lang] || ua.cat;
+      document.getElementById('ar-tag').textContent = catLabel;
+      document.getElementById('ar-title').textContent = ua.title;
+      document.getElementById('ar-meta').innerHTML = ua.date;
+      // Convert newlines to paragraphs
+      const paragraphs = ua.body.split(/\n\n+/).map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+      document.getElementById('ar-body').innerHTML = paragraphs;
+    }
+
+    document.getElementById('article-reader-overlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeArticleReader() {
+    document.getElementById('article-reader-overlay').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  function readerOverlayClick(e) {
+    if (e.target === document.getElementById('article-reader-overlay')) closeArticleReader();
+  }
+
+  function openWriteModal() {
+    document.getElementById('aw-title').value = '';
+    document.getElementById('aw-cat').value = 'yoga';
+    document.getElementById('aw-body').value = '';
+    document.getElementById('article-write-overlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('aw-title').focus();
+  }
+
+  function closeWriteModal() {
+    document.getElementById('article-write-overlay').classList.remove('show');
+    document.body.style.overflow = '';
+    currentDraftId = null;
+  }
+
+  // Opens write modal pre-filled with a title (for draft cards)
+  function openDraftCard(draftId, title, cat) {
+    // If already published, open reader instead
+    const existing = getUserArticles().find(a => a.draftId === draftId);
+    if (existing) {
+      openArticle(existing.id);
+      return;
+    }
+    currentDraftId = draftId;
+    document.getElementById('aw-title').value = title;
+    document.getElementById('aw-cat').value = cat;
+    document.getElementById('aw-body').value = '';
+    document.getElementById('article-write-overlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('aw-body').focus();
+  }
+
+  function writeOverlayClick(e) {
+    if (e.target === document.getElementById('article-write-overlay')) closeWriteModal();
+  }
+
+  function saveArticle() {
+    const title = document.getElementById('aw-title').value.trim();
+    const cat   = document.getElementById('aw-cat').value;
+    const body  = document.getElementById('aw-body').value.trim();
+
+    if (!title) {
+      document.getElementById('aw-title').style.borderColor = 'var(--chakra1)';
+      setTimeout(() => document.getElementById('aw-title').style.borderColor = '', 1500);
+      document.getElementById('aw-title').focus();
+      return;
+    }
+    if (!body) {
+      document.getElementById('aw-body').style.borderColor = 'var(--chakra1)';
+      setTimeout(() => document.getElementById('aw-body').style.borderColor = '', 1500);
+      document.getElementById('aw-body').focus();
+      return;
+    }
+
+    const now = new Date();
+    const months = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+    const dateStr = `${months[now.getMonth()]} ${now.getFullYear()}`;
+
+    const article = { id: Date.now(), title, cat, body, date: dateStr, draftId: currentDraftId || null };
+
+    const articles = getUserArticles();
+    articles.push(article);
+    localStorage.setItem(ARTICLES_KEY, JSON.stringify(articles));
+
+    // If this was a draft card, hide it and show the published article there
+    if (currentDraftId) {
+      const draftCard = document.getElementById('draft-card-' + currentDraftId);
+      if (draftCard) {
+        draftCard.style.opacity = '0';
+        draftCard.style.transform = 'scale(0.95)';
+        draftCard.style.transition = 'all 0.3s ease';
+        setTimeout(() => draftCard.remove(), 320);
+      }
+    }
+
+    renderUserArticle(article);
+    closeWriteModal();
+  }
+
+  function getUserArticles() {
+    try { return JSON.parse(localStorage.getItem(ARTICLES_KEY) || '[]'); }
+    catch(e) { return []; }
+  }
+
+  const ARTICLE_BG_COLORS = [
+    'linear-gradient(135deg, #e8d5f5, #c8a8e0)',
+    'linear-gradient(135deg, #fde8d8, #f0b898)',
+    'linear-gradient(135deg, #d8f5e8, #a8d8b8)',
+    'linear-gradient(135deg, #f5f0d8, #e0d0a0)',
+    'linear-gradient(135deg, #d8e8f5, #a8c8e8)'
+  ];
+  const ARTICLE_ICONS = ['&#127800;', '&#127826;', '&#127825;', '&#10024;', '&#127803;'];
+
+  function renderUserArticle(article) {
+    const container = document.getElementById('user-articles-container');
+    const idx = (article.id) % 5;
+    const catLabels = { yoga:'יוגה', spirituality:'רוחניות', meditation:'מדיטציה', chakras:'צ׳אקרות', healing:'ריפוי', other:'אחר' };
+    const catEn = { yoga:'Yoga', spirituality:'Spirituality', meditation:'Meditation', chakras:'Chakras', healing:'Healing', other:'Other' };
+    const cat = catLabels[article.cat] || article.cat;
+    const catE = catEn[article.cat] || article.cat;
+    const preview = article.body.substring(0, 120).replace(/\n/g, ' ') + '...';
+
+    const card = document.createElement('div');
+    card.className = 'blog-card user-article';
+    card.dataset.articleId = article.id;
+    card.onclick = () => openArticle(article.id);
+    card.innerHTML = `
+      <button class="delete-article-btn" onclick="event.stopPropagation(); deleteUserArticle(${article.id})">&#10005;</button>
+      <div class="blog-img" style="background:${ARTICLE_BG_COLORS[idx % 5]}">${ARTICLE_ICONS[idx % 5]}</div>
+      <div class="blog-body">
+        <span class="blog-tag">
+          <span class="he-inline">${cat}</span>
+          <span class="en-inline">${catE}</span>
+        </span>
+        <h3>
+          <span class="he-inline">${article.title}</span>
+          <span class="en-inline">${article.title}</span>
+        </h3>
+        <p class="he-text">${preview}</p>
+        <p class="en-text">${preview}</p>
+        <div class="blog-meta">
+          <span class="he-inline">${article.date}</span>
+          <span class="en-inline">${article.date}</span>
+        </div>
+        <span class="blog-read-btn">
+          <span class="he-inline">קרא/י עוד &#8592;</span>
+          <span class="en-inline">Read more &#8594;</span>
+        </span>
+      </div>
+    `;
+    container.appendChild(card);
+  }
+
+  function deleteUserArticle(id) {
+    const card = document.querySelector(`.blog-card.user-article[data-article-id="${id}"]`);
+    if (card) {
+      card.style.opacity = '0';
+      card.style.transform = 'scale(0.9)';
+      card.style.transition = 'all 0.25s ease';
+      setTimeout(() => card.remove(), 260);
+    }
+    const articles = getUserArticles().filter(a => a.id !== id);
+    localStorage.setItem(ARTICLES_KEY, JSON.stringify(articles));
+  }
+
+  function loadUserArticles() {
+    getUserArticles().forEach(article => {
+      renderUserArticle(article);
+      // If this article was written from a draft card, remove that draft card
+      if (article.draftId) {
+        const draftCard = document.getElementById('draft-card-' + article.draftId);
+        if (draftCard) draftCard.remove();
+      }
+    });
+  }
+
+  loadUserArticles();
+</script>
+</body>
+</html>
